@@ -29,6 +29,7 @@ The chooser file must be standalone and open directly in a browser. It should co
 Each sample is a miniature web page, not a decorative mood tile. The structure is strict:
 
 - Each style gets one rectangular sample viewport.
+- It's normal for the corners of the samples to be rounded. Don't remove it.
 - The sample viewport background represents that style's page background.
 - Centered inside that viewport is exactly one standard panel that would plausibly appear on a real web page using that style.
 - Centered inside the panel is exactly one button.
