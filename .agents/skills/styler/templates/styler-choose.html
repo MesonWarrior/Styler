@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Styler Choose</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page-bg: #f3f5f2;
+      --page-ink: #151718;
+      --muted: #687071;
+      --line: #d6ddda;
+      --font-ui: Inter, Aptos, "Segoe UI", Arial, sans-serif;
+      --font-mono: SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--page-ink);
+      background: var(--page-bg);
+      font-family: var(--font-ui);
+    }
+
+    main {
+      width: min(1280px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 32px 0 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .note {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .sample {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sample-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 20px;
+      color: #232728;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .sample-title span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sample-title code {
+      color: var(--muted);
+      font: inherit;
+    }
+
+    .swatch {
+      --bg: #111;
+      --panel: #222;
+      --border: rgba(255, 255, 255, 0.24);
+      --ink: #fff;
+      --button: #fff;
+      --button-ink: #111;
+      --accent: #7df;
+      --radius: 8px;
+      --panel-radius: 7px;
+      --button-radius: 999px;
+      --font: var(--font-ui);
+      --button-font: var(--font-ui);
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 118px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 17, 18, 0.18);
+      border-radius: var(--radius);
+      background: var(--bg);
+      isolation: isolate;
+    }
+
+    .swatch::before,
+    .swatch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .swatch::before {
+      background: var(--texture, transparent);
+    }
+
+    .swatch::after {
+      border: var(--frame, 0 solid transparent);
+      border-radius: inherit;
+      opacity: var(--frame-opacity, 1);
+    }
+
+    .panel {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(76%, 150px);
+      min-height: 66px;
+      border: 1px solid var(--border);
+      border-radius: var(--panel-radius);
+      color: var(--ink);
+      background: var(--panel);
+      box-shadow: var(--panel-shadow, none);
+      font-family: var(--font);
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: var(--panel-inset, auto);
+      border: var(--panel-mark, 0 solid transparent);
+      border-radius: max(0px, calc(var(--panel-radius) - 2px));
+      pointer-events: none;
+    }
+
+    button {
+      min-width: 86px;
+      min-height: 34px;
+      border: 1px solid var(--button-border, transparent);
+      border-radius: var(--button-radius);
+      color: var(--button-ink);
+      background: var(--button);
+      font-family: var(--button-font);
+      font-size: var(--button-size, 13px);
+      font-weight: var(--button-weight, 750);
+      letter-spacing: 0;
+      cursor: default;
+      box-shadow: var(--button-shadow, none);
+    }
+
+    /*.s1 {
+      --bg: ...;
+      --panel: ...;
+      --border: ...;
+      --ink: ...;
+      ...
+    }*/
+
+    @media (max-width: 680px) {
+      header {
+        display: grid;
+        align-items: start;
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+
+      .sample-title {
+        font-size: 10px;
+      }
+
+      .swatch {
+        min-height: 104px;
+      }
+
+      .panel {
+        width: min(82%, 136px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Styler Choose</h1>
+      <p class="note">Pick one direction by number or name. Each sample is reduced to page background, one panel, and one button so the structural style stays easy to compare.</p>
+    </header>
+
+    <section class="grid" aria-label="Generated style samples">
+      <!--<article class="sample">
+        <div class="sample-title"><span>Style name</span><code>01</code></div>
+        <div class="swatch s1"><div class="panel"><button>Button text</button></div></div>
+      </article>!-->
+    </section>
+  </main>
+</body>
+</html>

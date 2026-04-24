@@ -5,12 +5,12 @@ description: Generate a chooser gallery before committing to a full visual style
 
 # Styler Choose
 
-Use this skill to create a temporary selection surface for visual style exploration. The workflow is two-stage: first generate 18 small style samples, then wait for the user to choose one before producing the complete style.
+Use this skill to create a temporary selection surface for visual style exploration. The workflow is two-stage: first generate 20 small style samples, then wait for the user to choose one before producing the complete style.
 
 ## Workflow
 
 1. Ensure `.styler/` exists in the current project.
-2. Run the existing random style context generator 18 times:
+2. Run the existing random style context generator 20 times:
 
    ```bash
    python3 -B .agents/skills/styler/scripts/random_style_context.py
@@ -24,7 +24,7 @@ Use this skill to create a temporary selection surface for visual style explorat
 
 ## Chooser HTML Requirements
 
-The chooser file must be standalone and open directly in a browser. It should contain a grid of 18 rectangular samples arranged as 6 columns by 3 rows on desktop, with responsive wrapping on smaller screens.
+The chooser file must be standalone and open directly in a browser. It should contain a grid of 20 rectangular samples.
 
 Each sample is a miniature web page, not a decorative mood tile. The structure is strict:
 
@@ -38,23 +38,10 @@ Each sample is a miniature web page, not a decorative mood tile. The structure i
 
 Each sample must also include:
 
-- A visible number from 01 to 18.
+- A visible number from 01 to 20.
 - A short memorable style name.
 
-Place the number and name as a small neutral selection label that does not become part of the miniature page design. The label must not add another panel, badge, pill, geometric shape, or decorative layer.
-
-Recommended DOM shape per sample:
-
-```html
-<article class="sample sample-01" aria-label="01 Style Name">
-  <span class="sample-label">01 Style Name</span>
-  <div class="panel">
-    <button>Button text</button>
-  </div>
-</article>
-```
-
-The `.sample` is the page viewport, `.panel` is the only panel element, and `button` is the only control inside the panel.
+Use `.styler/templates/styler-choose.html` as a template. Use the sample format provided there.
 
 ## Guardrails
 
