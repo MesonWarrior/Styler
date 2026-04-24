@@ -1,6 +1,6 @@
 ---
 name: styler
-description: Generate a complete visual style direction for websites from user preferences, with randomized anti-bias creative inputs, and write the result to a .styler style folder containing style.md plus a self-contained style.html preview. Use when the user asks for a website visual style, design direction, UI mood, brand-like aesthetic, style guide, or style visualization for a site/app.
+description: Generate a complete visual style direction for websites from user preference and write the result to a .styler style folder containing style.md plus a self-contained style.html preview. Use only if the user specifically requests this skill.
 ---
 
 # Visual Style Generator
