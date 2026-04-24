@@ -771,7 +771,7 @@ CONSTRAINTS = [
 ]
 
 GLOBAL_CONSTRAINTS = [
-    "do not default to beige, cream, tan, oatmeal, or parchment as the dominant personality unless the request explicitly asks for paper warmth",
+    "do not let beige, cream, tan, oatmeal, or parchment become the automatic dominant personality; when paper warmth fits, give it specific contrast, material, or accent logic",
     "make at least one design axis feel specific and memorable: palette contrast, typography, geometry, material language, or component signature",
 ]
 
@@ -1007,7 +1007,7 @@ PALETTE_FAMILY_WEIGHTS = {
     "industrial": 1.15,
     "earth": 0.95,
     "light_neutral": 0.90,
-    "warm_paper": 0.52,
+    "warm_paper": 0.68,
 }
 
 WARM_PAPER_KEYWORDS = {
