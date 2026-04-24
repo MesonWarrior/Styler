@@ -1,6 +1,6 @@
 ---
 name: styler-choose
-description: Generate a chooser gallery before committing to a full visual style.  Use only if the user specifically requests this skill.
+description: Generate a chooser gallery before committing to a full visual style. Use only if the user specifically requests this exact skill. Do not use it at your own discretion without the user's permission.
 ---
 
 # Styler Choose
