@@ -10,7 +10,7 @@ A set of skills designed for creating web page designs that can then be used in 
 
 ## How to install
 
-Run `npx skills MesonWarrior/Styler --all -g`.
+Run `npx skills MesonWarrior/Styler add --all -g`.
 
 ## How to use
 
