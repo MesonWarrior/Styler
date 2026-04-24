@@ -622,6 +622,14 @@ PALETTE_BASES = [
         "tags": {"dark", "cool", "consumer", "operational", "clear"},
         "rule": "dark_consumer",
     },
+    {
+        "text": "strict monochrome: optic white field, ink black text, neutral gray panels, silver keylines, and charcoal active states",
+        "tags": {"clear", "classic", "monochrome", "neutral", "precise", "quiet"},
+    },
+    {
+        "text": "reverse monochrome: off-black base, warm white text, graphite panels, steel-gray rails, and white active controls",
+        "tags": {"classic", "dark", "monochrome", "neutral", "operational", "precise"},
+    },
 ]
 
 ACCENT_BEHAVIOR = [
@@ -771,8 +779,8 @@ CONSTRAINTS = [
 ]
 
 GLOBAL_CONSTRAINTS = [
-    "do not let beige, cream, tan, oatmeal, or parchment become the automatic dominant personality; when paper warmth fits, give it specific contrast, material, or accent logic",
     "make at least one design axis feel specific and memorable: palette contrast, typography, geometry, material language, or component signature",
+    "review palette harmony before finalizing; if colors clash by hue relationship, temperature, saturation, or value, adjust the problematic colors while preserving the concept",
 ]
 
 ERA_ATTITUDES = [

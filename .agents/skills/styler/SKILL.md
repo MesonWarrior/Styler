@@ -53,6 +53,12 @@ Include concise, implementation-ready sections:
 
 Keep it specific enough that another agent can implement a site without re-inventing the style.
 
+## Color Harmony Review
+
+Before finalizing `style.md` or `style.html`, review the palette through practical color theory: hue relationship, temperature, saturation, value contrast, simultaneous accent load, and whether the chosen scheme reads as analogous, complementary, split-complementary, triadic, or intentionally neutral.
+
+The random context palette is a starting point, not an excuse to keep colors that clash. If generated colors, user-suggested colors, or sampled accents do not work together, you may adjust hue, saturation, lightness, or role assignment until the palette feels coherent and readable. Preserve explicit brand or user-required colors where possible, and adapt surrounding support colors around them. Record meaningful color changes in `style.md` so implementers know the final palette is intentional.
+
 ## style.html Requirements
 
 Create a self-contained HTML file that visually demonstrates the invented style. It must work by opening the file directly in a browser.
@@ -70,6 +76,7 @@ Do not use external CDNs, external fonts, remote images, or build steps unless t
 ## Quality Bar
 
 - Avoid one-note palettes and overused generic purple/blue SaaS gradients unless requested.
+- Do not keep a color combination that feels accidental, muddy, or disharmonious; tune the colors using the Color Harmony Review before writing final tokens.
 - Use stable dimensions and responsive constraints so text and controls do not overlap.
 - Make the HTML preview aesthetically complete enough to judge the style at a glance.
 - Keep file paths exactly under `.styler/<style-name>/`.

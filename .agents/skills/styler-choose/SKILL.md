@@ -16,11 +16,17 @@ Use this skill to create a temporary selection surface for visual style explorat
    python3 -B .agents/skills/styler/scripts/random_style_context.py
    ```
 
-3. Synthesize each random context into a distinct mini style direction. Preserve each sample's style.
+3. Synthesize each random context into a distinct mini style direction. Preserve each sample's style, but treat generated palette language as editable when colors do not harmonize.
 4. Write exactly one chooser file: `.styler/styler-choose.html`.
 5. If `.styler/styler-choose.html` already exists, overwrite it completely. Do not create dated, numbered, backup, or additional chooser HTML files.
 6. Tell the user the chooser file path and ask them to pick a sample by number or name.
 7. When the user chooses a sample, create a complete style from that selected sample under `.styler/<style-name>/style.md` and `.styler/<style-name>/style.html`, following the `styler` skill's quality bar and output requirements.
+
+## Color Harmony Review
+
+Before writing the chooser, review every sample palette through practical color theory: hue relationship, temperature, saturation, value contrast, accent load, and whether the palette reads as analogous, complementary, split-complementary, triadic, or intentionally neutral.
+
+If a random palette produces clashing, muddy, or accidental combinations, you may adjust hue, saturation, lightness, or role assignment while preserving the sample's concept. The visible swatches and the miniature page must use the corrected palette, not the uncorrected random phrase. Keep explicit user-required or brand colors when present, and tune the surrounding colors around them.
 
 ## Chooser HTML Requirements
 
@@ -50,6 +56,7 @@ Use `.styler/templates/styler-choose.html` as a template. Use the sample format 
 
 - The chooser is disposable and must always be overwritten at `.styler/styler-choose.html` on repeated use.
 - Do not clutter `.styler/` with multiple chooser galleries.
+- Do not keep a sample palette just because the generator produced it; correct color-theory conflicts before the user sees the chooser.
 - Keep chooser samples primitive; save detailed implementation effort for the user's chosen sample.
 - Please don't make a square pattern on the background of the body and other elements.
 - Do not use CSS pseudo-elements to add visual content inside samples. Use them only for nonvisual helpers if absolutely necessary.
