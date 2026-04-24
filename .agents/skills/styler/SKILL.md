@@ -30,7 +30,7 @@ The random context should affect real decisions:
 - Typography attitude and density.
 - Layout geometry, spacing, motion, and surface treatment.
 - Template intent, composition rules, and compatibility/avoid tags.
-- Coherence strategy, coherence tags, and optional `universe_axes` such as era, reference domain, material, geometry, media, navigation, accessibility, and component signature.
+- Coherence strategy, coherence tags, and optional `modifiers` such as era, reference domain, material, geometry, media, navigation, accessibility, and component signature.
 - One unexpected motif or constraint that prevents default AI taste.
 
 Do not silently ignore the random context because it feels inconvenient. If a random item conflicts with the user's preference, adapt it and explain the adaptation in `style.md`.

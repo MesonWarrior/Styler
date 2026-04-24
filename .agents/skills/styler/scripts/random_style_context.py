@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-import colorsys
 import json
 import math
 import os
@@ -12,7 +11,6 @@ from collections import Counter
 
 STYLE_TEMPLATES = [
     {
-        "name": "archive workbench",
         "intent": "calm, information-heavy interface with artifact-like detail",
         "allow": {
             "analog",
@@ -30,7 +28,6 @@ STYLE_TEMPLATES = [
         "avoid": {"playful", "neon", "luxury", "soft_app", "cinematic"},
     },
     {
-        "name": "field instrument",
         "intent": "rugged but polished tool surface for monitoring and control",
         "allow": {
             "analog",
@@ -47,7 +44,6 @@ STYLE_TEMPLATES = [
         "avoid": {"pastel", "luxury", "decorative", "editorial"},
     },
     {
-        "name": "civic console",
         "intent": "public-service clarity with accessible hierarchy and restrained color",
         "allow": {
             "civic",
@@ -64,7 +60,6 @@ STYLE_TEMPLATES = [
         "avoid": {"neon", "luxury", "cinematic", "playful"},
     },
     {
-        "name": "editorial product",
         "intent": "content-forward digital product with strong composition",
         "allow": {
             "clear",
@@ -80,7 +75,6 @@ STYLE_TEMPLATES = [
         "avoid": {"hardware", "neon", "dense", "industrial"},
     },
     {
-        "name": "studio system",
         "intent": "creative production surface with disciplined expressiveness",
         "allow": {
             "clear",
@@ -96,7 +90,6 @@ STYLE_TEMPLATES = [
         "avoid": {"civic", "archive", "cute", "neon"},
     },
     {
-        "name": "lab notebook",
         "intent": "research environment with measured experimentation",
         "allow": {
             "analog",
@@ -113,7 +106,6 @@ STYLE_TEMPLATES = [
         "avoid": {"luxury", "cinematic", "playful", "warm"},
     },
     {
-        "name": "market terminal",
         "intent": "fast scanning, comparison, and state changes without visual noise",
         "allow": {
             "clear",
@@ -129,7 +121,6 @@ STYLE_TEMPLATES = [
         "avoid": {"decorative", "pastel", "paper", "spacious"},
     },
     {
-        "name": "atelier ledger",
         "intent": "hand-touched commerce or portfolio system with durable structure",
         "allow": {
             "analog",
@@ -145,7 +136,6 @@ STYLE_TEMPLATES = [
         "avoid": {"neon", "hardware", "industrial", "data"},
     },
     {
-        "name": "navigation deck",
         "intent": "spatial, route-aware interface with strong orientation cues",
         "allow": {
             "analog",
@@ -161,7 +151,6 @@ STYLE_TEMPLATES = [
         "avoid": {"luxury", "cute", "paper", "decorative"},
     },
     {
-        "name": "quiet retail",
         "intent": "browse-and-compare experience with warmth but no decorative excess",
         "allow": {
             "clear",
@@ -177,7 +166,6 @@ STYLE_TEMPLATES = [
         "avoid": {"industrial", "hardware", "neon", "dense"},
     },
     {
-        "name": "maker dashboard",
         "intent": "hands-on builder UI with visible system feedback",
         "allow": {
             "creative",
@@ -193,7 +181,6 @@ STYLE_TEMPLATES = [
         "avoid": {"luxury", "paper", "civic", "cinematic"},
     },
     {
-        "name": "museum index",
         "intent": "collection browsing with provenance, rhythm, and quiet authority",
         "allow": {
             "archive",
@@ -209,7 +196,6 @@ STYLE_TEMPLATES = [
         "avoid": {"neon", "hardware", "playful", "industrial"},
     },
     {
-        "name": "clinical planner",
         "intent": "high-trust scheduling or triage surface with calm urgency",
         "allow": {
             "accessibility",
@@ -225,7 +211,6 @@ STYLE_TEMPLATES = [
         "avoid": {"playful", "luxury", "decorative", "neon"},
     },
     {
-        "name": "supply atlas",
         "intent": "logistics and inventory visibility with route-aware operational structure",
         "allow": {
             "archive",
@@ -241,7 +226,6 @@ STYLE_TEMPLATES = [
         "avoid": {"luxury", "cute", "cinematic", "pastel"},
     },
     {
-        "name": "research observatory",
         "intent": "analytical workspace for comparing evidence, uncertainty, and signals",
         "allow": {
             "cool",
@@ -257,7 +241,6 @@ STYLE_TEMPLATES = [
         "avoid": {"playful", "luxury", "warm", "decorative"},
     },
     {
-        "name": "dispatch board",
         "intent": "live coordination interface where status, ownership, and next action stay visible",
         "allow": {
             "civic",
@@ -272,7 +255,6 @@ STYLE_TEMPLATES = [
         "avoid": {"pastel", "paper", "luxury", "cinematic"},
     },
     {
-        "name": "collector marketplace",
         "intent": "premium browsing and comparison with provenance and buyer confidence",
         "allow": {
             "archive",
@@ -288,7 +270,6 @@ STYLE_TEMPLATES = [
         "avoid": {"industrial", "hardware", "neon", "dense"},
     },
     {
-        "name": "workshop configurator",
         "intent": "hands-on product customization with tactile controls and precise feedback",
         "allow": {
             "consumer",
@@ -304,7 +285,6 @@ STYLE_TEMPLATES = [
         "avoid": {"civic", "cinematic", "neon", "soft_app"},
     },
     {
-        "name": "policy reader",
         "intent": "long-form civic content with navigation, comparison, and plain-language trust",
         "allow": {
             "accessibility",
@@ -319,7 +299,6 @@ STYLE_TEMPLATES = [
         "avoid": {"neon", "industrial", "playful", "luxury"},
     },
     {
-        "name": "signal newsroom",
         "intent": "live editorial system that balances breaking updates with durable context",
         "allow": {
             "clear",
@@ -335,7 +314,6 @@ STYLE_TEMPLATES = [
         "avoid": {"cute", "luxury", "decorative", "pastel"},
     },
     {
-        "name": "portfolio instrument",
         "intent": "creative work presentation that still behaves like a serious tool",
         "allow": {
             "clear",
@@ -350,7 +328,6 @@ STYLE_TEMPLATES = [
         "avoid": {"industrial", "civic", "dense", "neon"},
     },
     {
-        "name": "education console",
         "intent": "learning surface with progress, references, and supportive structure",
         "allow": {
             "accessibility",
@@ -366,7 +343,6 @@ STYLE_TEMPLATES = [
         "avoid": {"luxury", "neon", "cinematic", "industrial"},
     },
     {
-        "name": "maintenance logbook",
         "intent": "field service workflow with durable records and unmistakable status",
         "allow": {
             "analog",
@@ -382,7 +358,6 @@ STYLE_TEMPLATES = [
         "avoid": {"luxury", "playful", "pastel", "editorial"},
     },
     {
-        "name": "spatial catalog",
         "intent": "object browsing with location, relationship, and orientation as first-class cues",
         "allow": {
             "archive",
@@ -879,7 +854,7 @@ WILDCARD_TWISTS = [
     {"text": "add a domain-specific unit system to spacing, labels, or controls", "tags": {"science", "hardware", "map", "precise"}},
 ]
 
-UNIVERSE_AXES = {
+MODIFIERS = {
     "era_attitude": ERA_ATTITUDES,
     "reference_domain": REFERENCE_DOMAINS,
     "material_language": MATERIAL_LANGUAGE,
@@ -895,7 +870,41 @@ UNIVERSE_AXES = {
     "wildcard_twist": WILDCARD_TWISTS,
 }
 
-UNIVERSE_AXIS_INCLUSION_CHANCE = 0.20
+MODIFIERS_INCLUSION_CHANCE = 0.20
+
+COLOR_NAME_SWATCHES = [
+    ("red", 0, 86, 48),
+    ("crimson", 348, 78, 42),
+    ("rose", 344, 58, 64),
+    ("coral", 14, 82, 62),
+    ("vermilion", 10, 82, 48),
+    ("terracotta", 18, 52, 44),
+    ("orange", 30, 88, 54),
+    ("amber", 42, 88, 56),
+    ("gold", 48, 78, 52),
+    ("yellow", 56, 86, 58),
+    ("lime", 82, 82, 54),
+    ("olive", 78, 36, 38),
+    ("green", 124, 58, 42),
+    ("sage", 116, 28, 58),
+    ("mint", 150, 52, 66),
+    ("teal", 176, 56, 40),
+    ("cyan", 190, 76, 52),
+    ("sky blue", 204, 70, 62),
+    ("blue", 220, 70, 48),
+    ("indigo", 244, 54, 42),
+    ("violet", 268, 58, 52),
+    ("purple", 286, 58, 46),
+    ("magenta", 312, 72, 52),
+    ("fuchsia", 322, 86, 54),
+    ("pink", 336, 72, 66),
+    ("raspberry", 336, 72, 42),
+    ("brown", 26, 42, 32),
+    ("clay", 20, 44, 48),
+    ("sand", 42, 34, 70),
+    ("slate", 214, 18, 42),
+    ("graphite", 220, 10, 24),
+]
 
 
 def normalize_tags(values):
@@ -951,11 +960,6 @@ def text(item):
     return item["text"]
 
 
-def hsl_to_hex(hue, saturation, lightness):
-    red, green, blue = colorsys.hls_to_rgb(hue / 360, lightness / 100, saturation / 100)
-    return "#{:02X}{:02X}{:02X}".format(round(red * 255), round(green * 255), round(blue * 255))
-
-
 def random_hue(rng, hue_ranges):
     ranges = hue_ranges if isinstance(hue_ranges, list) else [hue_ranges]
     weighted_ranges = []
@@ -971,19 +975,45 @@ def random_hue(rng, hue_ranges):
     return (start + rng.uniform(0, distance)) % 360
 
 
+def circular_hue_distance(left, right):
+    distance = abs(left - right) % 360
+    return min(distance, 360 - distance)
+
+
+def color_name_from_hsl(hue, saturation, lightness):
+    if lightness <= 18:
+        return "black"
+    if lightness >= 88 and saturation <= 24:
+        return "white"
+    if saturation <= 12:
+        if lightness < 35:
+            return "graphite"
+        if lightness < 70:
+            return "gray"
+        return "silver"
+
+    def swatch_distance(swatch):
+        _name, swatch_hue, swatch_saturation, swatch_lightness = swatch
+        hue_distance = circular_hue_distance(hue, swatch_hue) / 180
+        saturation_distance = abs(saturation - swatch_saturation) / 100
+        lightness_distance = abs(lightness - swatch_lightness) / 100
+        return (hue_distance * 3.0) + saturation_distance + lightness_distance
+
+    return min(COLOR_NAME_SWATCHES, key=swatch_distance)[0]
+
+
 def random_color(rng, hue_ranges, saturation_range, lightness_range):
     hue = random_hue(rng, hue_ranges)
     saturation = rng.uniform(*saturation_range)
     lightness = rng.uniform(*lightness_range)
     return {
-        "hex": hsl_to_hex(hue, saturation, lightness),
-        "hsl": f"hsl({round(hue)}, {round(saturation)}%, {round(lightness)}%)",
+        "name": color_name_from_hsl(hue, saturation, lightness),
     }
 
 
 def color_phrase(rng, label, hue_ranges, saturation_range, lightness_range):
     color = random_color(rng, hue_ranges, saturation_range, lightness_range)
-    return f"{label} {color['hex']} ({color['hsl']})"
+    return f"{label} {color['name']}"
 
 
 def dynamic_palette_text(rng, palette):
@@ -994,7 +1024,7 @@ def dynamic_palette_text(rng, palette):
     if rule == "monochrome_vivid_accent":
         accent = color_phrase(rng, "accent", (0, 360), (78, 96), (45, 60))
         return (
-            "limestone #E9E3D6, graphite #25231F, bone #F8F4EA, "
+            "limestone, graphite, bone, "
             f"and generated vivid action {accent}; rule: neutral base allows any hue"
         )
 
@@ -1115,25 +1145,6 @@ def pick_coherent_axis_set(rng, axis_map, allow, avoid, inclusion_chance):
     return picked, anchor_tags
 
 
-def estimate_combination_count():
-    count = (
-        len(STYLE_TEMPLATES)
-        * len(PALETTE_BASES)
-        * len(ACCENT_BEHAVIOR)
-        * len(TYPOGRAPHY)
-        * len(LAYOUTS)
-        * len(SURFACES)
-        * len(MOTIFS)
-        * len(INTERACTIONS)
-        * math.comb(len(COMPOSITION_RULES), 3)
-        * math.comb(len(CONSTRAINTS), 3)
-        * 9000
-    )
-    for axis_items in UNIVERSE_AXES.values():
-        count *= len(axis_items) + 1
-    return count
-
-
 def main():
     seed = f"{int(time.time() * 1000)}-{os.getpid()}-{uuid.uuid4()}-{secrets.token_hex(12)}"
     rng = random.Random(seed)
@@ -1152,26 +1163,24 @@ def main():
     surface = pick_compatible(rng, SURFACES, combined_allow, avoid)
     motif = pick_compatible(rng, MOTIFS, combined_allow, avoid)
     interaction = pick_compatible(rng, INTERACTIONS, combined_allow, avoid)
-    universe_axis_items, coherence_tags = pick_coherent_axis_set(
+    modifiers_items, coherence_tags = pick_coherent_axis_set(
         rng,
-        UNIVERSE_AXES,
+        MODIFIERS,
         combined_allow,
         avoid,
-        UNIVERSE_AXIS_INCLUSION_CHANCE,
+        MODIFIERS_INCLUSION_CHANCE,
     )
-    universe_allow = combined_allow | set(coherence_tags)
-    composition_rules = pick_many_compatible(rng, COMPOSITION_RULES, universe_allow, avoid, 3)
-    constraints = pick_many_compatible(rng, CONSTRAINTS, universe_allow, avoid, 3)
-    universe_axes = {key: text(item) for key, item in universe_axis_items.items()}
+    modifier_allow = combined_allow | set(coherence_tags)
+    composition_rules = pick_many_compatible(rng, COMPOSITION_RULES, modifier_allow, avoid, 3)
+    constraints = pick_many_compatible(rng, CONSTRAINTS, modifier_allow, avoid, 3)
+    modifiers = {key: text(item) for key, item in modifiers_items.items()}
 
     context = {
         "seed": seed,
-        "style_template": template["name"],
         "template_intent": template["intent"],
-        "combination_estimate": f"{estimate_combination_count():.3e}",
-        "coherence_strategy": "template + palette define the initial spine; optional universe axes have a 10% per-field chance, must overlap the active tag set, and reinforce later choices only when present",
-        "universe_axis_inclusion_chance": UNIVERSE_AXIS_INCLUSION_CHANCE,
-        "compatibility_tags": sorted(universe_allow),
+        "coherence_strategy": "template + palette define the initial spine; optional modifiers, must overlap the active tag set, and reinforce later choices only when present",
+        "modifiers_inclusion_chance": MODIFIERS_INCLUSION_CHANCE,
+        "compatibility_tags": sorted(modifier_allow),
         "coherence_tags": coherence_tags,
         "avoid_tags": sorted(avoid),
         "palette_rule": palette.get("rule", "static"),
@@ -1183,7 +1192,7 @@ def main():
         "interaction_prompt": text(interaction),
         "composition_rules": [text(rule) for rule in composition_rules],
         "constraints": [text(constraint) for constraint in constraints],
-        "universe_axes": universe_axes,
+        "modifiers": modifiers,
         "variation_index": rng.randint(1000, 9999),
     }
     print(json.dumps(context, indent=2, ensure_ascii=False))
