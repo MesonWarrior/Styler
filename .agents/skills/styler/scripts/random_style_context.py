@@ -515,6 +515,36 @@ PALETTE_BASES = [
         "tags": {"science", "hardware", "clear", "trust"},
         "rule": "science_clean",
     },
+    {
+        "text": "midnight navy, porcelain text, generated electric utility color, and restrained red incident marks",
+        "tags": {"dark", "cool", "data", "signal", "operational"},
+        "rule": "dark_signal",
+    },
+    {
+        "text": "deep plum, fog white, generated sharp green status, and muted cobalt controls",
+        "tags": {"dark", "creative", "premium", "signal", "clear"},
+        "rule": "dark_jewel_signal",
+    },
+    {
+        "text": "forest black, mist gray, generated chlorophyll action color, and soft blue trust cue",
+        "tags": {"dark", "consumer", "trust", "clear", "premium"},
+        "rule": "dark_consumer",
+    },
+    {
+        "text": "ink navy, white enamel, generated civic cyan, and vermilion emergency states",
+        "tags": {"dark", "civic", "trust", "clear", "signal"},
+        "rule": "dark_civic",
+    },
+    {
+        "text": "carbon violet, ice gray, generated ultraviolet annotation, and acid lime confirmation",
+        "tags": {"dark", "editorial", "premium", "creative", "signal"},
+        "rule": "dark_chromatic",
+    },
+    {
+        "text": "deep teal, chalk text, generated coral action, and steel-blue secondary controls",
+        "tags": {"dark", "cool", "consumer", "operational", "clear"},
+        "rule": "dark_consumer",
+    },
 ]
 
 ACCENT_BEHAVIOR = [
@@ -585,6 +615,10 @@ SURFACES = [
     {"text": "modular sheets with clipped corners on only one recurring component type", "tags": {"creative", "modular", "precise", "tactile"}},
     {"text": "public-service panels with high contrast, clear grouping, and broad tap targets", "tags": {"civic", "clear", "trust", "spacious"}},
     {"text": "catalog plinths: white space, low borders, and metadata placed outside image areas", "tags": {"museum", "premium", "archive", "quiet"}},
+    {"text": "dark solid planes with crisp dividers and colored state rails", "tags": {"dark", "cool", "data", "signal"}},
+    {"text": "split-tone utility surfaces where action zones are colored but content remains neutral", "tags": {"clear", "consumer", "operational", "signal"}},
+    {"text": "inset control wells with plain backgrounds and high-contrast active outlines", "tags": {"hardware", "precise", "trust", "tactile"}},
+    {"text": "chromatic side rails paired with quiet reading surfaces", "tags": {"creative", "editorial", "premium", "clear"}},
 ]
 
 MOTIFS = [
@@ -615,6 +649,10 @@ INTERACTIONS = [
     {"text": "drag or scrub interactions show coordinate feedback near the pointer", "tags": {"creative", "map", "hardware", "precise"}},
     {"text": "empty states offer the next operational step, not illustration-led encouragement", "tags": {"operational", "civic", "data", "clear"}},
     {"text": "selection states use shape, icon, and label changes in addition to accent color", "tags": {"trust", "clear", "accessibility", "consumer"}},
+    {"text": "active controls swap icon weight, label tone, and rail color together", "tags": {"clear", "signal", "premium", "accessibility"}},
+    {"text": "keyboard navigation exposes row, panel, or canvas position without extra decoration", "tags": {"data", "dense", "operational", "accessibility"}},
+    {"text": "status changes latch until acknowledged when the consequence is operational", "tags": {"civic", "trust", "signal", "operational"}},
+    {"text": "dark-mode interactions brighten edges and text before increasing surface color", "tags": {"dark", "cool", "data", "precise"}},
 ]
 
 COMPOSITION_RULES = [
@@ -872,6 +910,66 @@ MODIFIERS = {
 
 MODIFIERS_INCLUSION_CHANCE = 0.20
 
+PALETTE_FAMILY_WEIGHTS = {
+    "dark": 1.20,
+    "chromatic": 1.25,
+    "cool": 1.10,
+    "industrial": 1.05,
+    "earth": 0.95,
+    "light_neutral": 0.90,
+    "warm_paper": 0.70,
+}
+
+WARM_PAPER_KEYWORDS = {
+    "alabaster",
+    "bone",
+    "canvas",
+    "cream",
+    "eggshell",
+    "ivory",
+    "limestone",
+    "linen",
+    "oat",
+    "paper",
+    "parchment",
+    "sandstone",
+    "vellum",
+    "warm white",
+}
+
+DARK_PALETTE_KEYWORDS = {
+    "blackened",
+    "black glass",
+    "carbon violet",
+    "charcoal, zinc",
+    "deep teal",
+    "deep indigo",
+    "forest black",
+    "ink navy",
+    "midnight",
+    "off-black",
+    "soft black",
+}
+
+CHROMATIC_PALETTE_KEYWORDS = {
+    "aubergine",
+    "cobalt",
+    "coral",
+    "cyan",
+    "fuchsia",
+    "indigo",
+    "lime",
+    "magenta",
+    "mint",
+    "oxblood",
+    "raspberry",
+    "rose",
+    "teal",
+    "ultraviolet",
+    "vermilion",
+    "violet",
+}
+
 COLOR_NAME_SWATCHES = [
     ("red", 0, 86, 48),
     ("crimson", 348, 78, 42),
@@ -933,12 +1031,51 @@ def weighted_pick(rng, items, allow):
     weights = []
     for item in items:
         tag_overlap = len(normalize_tags(item["tags"]) & allow)
-        weights.append(1 + tag_overlap * tag_overlap)
+        # Keep compatibility meaningful without letting common tags such as
+        # clear/trust/quiet make the same axes win every run.
+        weights.append(1 + min(tag_overlap, 2) * 0.8 + max(0, tag_overlap - 2) * 0.25)
     return rng.choices(items, weights=weights, k=1)[0]
 
 
 def pick_compatible(rng, items, allow, avoid, minimum_overlap=1):
     return weighted_pick(rng, compatible_items(items, allow, avoid, minimum_overlap), allow)
+
+
+def palette_family(item):
+    tags = normalize_tags(item["tags"])
+    corpus = f"{item['text']} {item.get('rule', '')} {' '.join(tags)}".lower()
+
+    if "dark" in tags or any(keyword in corpus for keyword in DARK_PALETTE_KEYWORDS):
+        return "dark"
+    if any(keyword in corpus for keyword in WARM_PAPER_KEYWORDS):
+        return "warm_paper"
+    if len({"creative", "museum", "signal"} & tags) >= 2 or (
+        any(keyword in corpus for keyword in CHROMATIC_PALETTE_KEYWORDS)
+        and len({"premium", "signal", "creative", "museum", "editorial"} & tags) >= 2
+    ):
+        return "chromatic"
+    if {"industrial", "hardware"} & tags:
+        return "industrial"
+    if {"craft", "warm"} <= tags or "earth" in corpus:
+        return "earth"
+    if "cool" in tags or any(keyword in corpus for keyword in {"blue", "ice", "frost", "slate"}):
+        return "cool"
+    return "light_neutral"
+
+
+def pick_palette(rng, allow, avoid):
+    pool = compatible_items(PALETTE_BASES, allow, avoid)
+    families = {}
+    for item in pool:
+        families.setdefault(palette_family(item), []).append(item)
+
+    family_names = sorted(families)
+    family_weights = [
+        PALETTE_FAMILY_WEIGHTS.get(name, 1.0) * (0.5 + math.sqrt(len(families[name])))
+        for name in family_names
+    ]
+    family = rng.choices(family_names, weights=family_weights, k=1)[0]
+    return weighted_pick(rng, families[family], allow)
 
 
 def pick_many_compatible(rng, items, allow, avoid, count):
@@ -1029,18 +1166,18 @@ def dynamic_palette_text(rng, palette):
         )
 
     if rule == "warm_neutral_accent":
-        accent = color_phrase(rng, "warm accent", (8, 42), (54, 82), (43, 58))
+        accent = color_phrase(rng, "restrained accent", [(8, 42), (150, 188), (326, 352)], (46, 78), (42, 60))
         return (
             "warm grayscale, soft off-white, charcoal text, smoked olive support, "
-            f"and generated restrained {accent}; rule: keep hue warm and saturation controlled"
+            f"and generated {accent}; rule: neutral warmth can take a cool or berry accent when used sparingly"
         )
 
     if rule == "warm_paper_accent":
-        annotation = color_phrase(rng, "annotation", (14, 54), (50, 78), (44, 62))
-        flag = color_phrase(rng, "paper flag", (35, 62), (48, 76), (58, 72))
+        annotation = color_phrase(rng, "annotation", [(14, 54), (172, 218), (292, 330)], (48, 78), (42, 62))
+        flag = color_phrase(rng, "paper flag", [(35, 62), (96, 142), (350, 18)], (46, 76), (46, 68))
         return (
             "paper neutrals, dark umber or ink text, muted clay structure, "
-            f"{annotation}, and {flag}; rule: generated hues stay warm enough to belong with beige paper"
+            f"{annotation}, and {flag}; rule: paper base is not required to stay beige; annotation hue should break the warmth"
         )
 
     if rule == "cool_operational_signal":
@@ -1061,10 +1198,10 @@ def dynamic_palette_text(rng, palette):
 
     if rule == "civic_trust":
         utility = color_phrase(rng, "civic utility", (178, 218), (38, 64), (36, 54))
-        state = color_phrase(rng, "state color", (28, 48), (56, 78), (50, 66))
+        state = color_phrase(rng, "state color", [(28, 48), (112, 152), (350, 16)], (56, 78), (46, 64))
         return (
             "porcelain or enamel white, slate gray, readable dark text, "
-            f"generated {utility}, and generated {state}; rule: cool trust color with warm escalation"
+            f"generated {utility}, and generated {state}; rule: cool trust color with state hue chosen by severity, not always amber"
         )
 
     if rule == "data_telemetry":
@@ -1092,11 +1229,51 @@ def dynamic_palette_text(rng, palette):
         )
 
     if rule == "craft_earth":
-        natural = color_phrase(rng, "natural hue", (82, 142), (22, 46), (32, 48))
-        clay = color_phrase(rng, "clay emphasis", (8, 34), (42, 70), (42, 58))
+        natural = color_phrase(rng, "natural hue", [(82, 142), (176, 206), (224, 252)], (22, 54), (30, 52))
+        clay = color_phrase(rng, "material emphasis", [(8, 34), (330, 356), (42, 62)], (42, 72), (40, 60))
         return (
             "raw canvas, ivory, walnut or forest ink, "
-            f"generated {natural}, and generated {clay}; rule: earth hues stay warm and material-aware"
+            f"generated {natural}, and generated {clay}; rule: material color may lean botanical, mineral blue, or clay"
+        )
+
+    if rule == "dark_signal":
+        utility = color_phrase(rng, "utility signal", [(182, 218), (92, 140)], (62, 88), (46, 62))
+        incident = color_phrase(rng, "incident mark", [(348, 16), (24, 42)], (70, 94), (46, 62))
+        return (
+            "midnight navy or carbon base, porcelain text, low-glare dividers, "
+            f"generated {utility}, and generated {incident}; rule: dark mode is functional, not nightclub neon"
+        )
+
+    if rule == "dark_jewel_signal":
+        status = color_phrase(rng, "status", [(92, 142), (172, 204)], (58, 84), (44, 60))
+        control = color_phrase(rng, "control hue", [(218, 252), (286, 326)], (44, 72), (40, 58))
+        return (
+            "deep plum or ink field, fog-white text, firm neutral rails, "
+            f"generated sharp {status}, and generated muted {control}; rule: jewel color carries structure, not decoration"
+        )
+
+    if rule == "dark_consumer":
+        action = color_phrase(rng, "action", [(8, 22), (92, 144), (176, 206)], (52, 80), (44, 62))
+        trust = color_phrase(rng, "trust cue", (194, 224), (36, 62), (48, 66))
+        return (
+            "forest black or deep teal base, mist panels, readable light text, "
+            f"generated {action}, and generated {trust}; rule: consumer warmth can come from contrast and state clarity"
+        )
+
+    if rule == "dark_civic":
+        civic = color_phrase(rng, "civic utility", (180, 212), (48, 76), (44, 60))
+        emergency = color_phrase(rng, "emergency state", [(350, 12), (24, 38)], (70, 92), (46, 62))
+        return (
+            "ink navy, white enamel text, restrained public-service surfaces, "
+            f"generated {civic}, and generated {emergency}; rule: high trust can be dark when contrast is explicit"
+        )
+
+    if rule == "dark_chromatic":
+        annotation = color_phrase(rng, "annotation", [(252, 292), (304, 334), (72, 104)], (58, 88), (44, 60))
+        confirmation = color_phrase(rng, "confirmation", (82, 138), (66, 92), (44, 60))
+        return (
+            "carbon violet or near-black field, ice gray text, crisp section lines, "
+            f"generated {annotation}, and generated {confirmation}; rule: chroma is allowed when the base stays disciplined"
         )
 
     if rule == "museum_jewel":
@@ -1152,7 +1329,7 @@ def main():
     allow = set(template["allow"])
     avoid = set(template["avoid"])
 
-    palette = pick_compatible(rng, PALETTE_BASES, allow, avoid)
+    palette = pick_palette(rng, allow, avoid)
     palette_prompt = dynamic_palette_text(rng, palette)
     palette_tags = normalize_tags(palette["tags"])
     combined_allow = allow | palette_tags
@@ -1183,6 +1360,7 @@ def main():
         "compatibility_tags": sorted(modifier_allow),
         "coherence_tags": coherence_tags,
         "avoid_tags": sorted(avoid),
+        "palette_family": palette_family(palette),
         "palette_rule": palette.get("rule", "static"),
         "palette_prompt": f"{palette_prompt}; {text(accent)}",
         "typography_prompt": text(typography),
