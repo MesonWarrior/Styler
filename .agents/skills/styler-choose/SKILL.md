@@ -30,12 +30,14 @@ Each sample is a miniature web page, not a decorative mood tile. The structure i
 
 - Each style gets one rectangular sample viewport.
 - It's normal for the corners of the samples to be rounded. Don't remove it.
+- Above each sample viewport, show the style's core palette as 4-6 small color swatches. These palette swatches are metadata for comparison, not decorative shapes inside the sample viewport.
 - The sample viewport background represents that style's page background.
-- Centered inside that viewport is exactly one standard panel that would plausibly appear on a real web page using that style.
-- Centered inside the panel is exactly one button.
+- At the top of the sample viewport, include a small pseudo-navbar with short text. It is required as a style sample even when the final site may not use a top navbar.
+- Below the pseudo-navbar, center exactly one standard panel that would plausibly appear on a real web page using that style.
+- Inside the panel, include one short, real-size text line above exactly one centered button. The text line is required to show how body or helper text behaves on a panel.
 - The button contains text.
 - The visual sample must not include additional decorative geometry, abstract shapes, motifs, mock charts, faux diagrams, extra UI widgets, or pseudo-element ornaments unless the selected style context explicitly requires that exact language for real product UI.
-- Variation should come from realistic page background, panel surface, border language, radius, typography, contrast, and button treatment.
+- Variation should come from realistic page background, palette, pseudo-navbar treatment, panel surface, border language, radius, typography, contrast, panel text, and button treatment.
 
 Each sample must also include:
 

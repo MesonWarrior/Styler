@@ -96,6 +96,20 @@
       font: inherit;
     }
 
+    .palette {
+      display: flex;
+      gap: 4px;
+      min-height: 14px;
+    }
+
+    .palette span {
+      width: 14px;
+      height: 14px;
+      border: 1px solid rgba(15, 17, 18, 0.22);
+      border-radius: 3px;
+      background: var(--c);
+    }
+
     .swatch {
       --bg: #111;
       --panel: #222;
@@ -104,19 +118,24 @@
       --button: #fff;
       --button-ink: #111;
       --accent: #7df;
+      --nav: color-mix(in srgb, var(--panel) 86%, var(--bg));
+      --nav-ink: var(--ink);
+      --nav-border: var(--border);
+      --muted-ink: color-mix(in srgb, var(--ink) 64%, var(--panel));
       --panel-radius: 7px;
       --button-radius: 999px;
       --font: var(--font-ui);
       --button-font: var(--font-ui);
       position: relative;
       display: grid;
-      place-items: center;
-      min-height: 118px;
+      grid-template-rows: auto 1fr;
+      min-height: 132px;
       overflow: hidden;
       border: 1px solid rgba(15, 17, 18, 0.18);
       border-radius: 8px;
       background: var(--bg);
       isolation: isolate;
+      font-family: var(--font);
     }
 
     .swatch::before,
@@ -138,12 +157,54 @@
       opacity: var(--frame-opacity, 1);
     }
 
+    .sample-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 26px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--nav-border);
+      color: var(--nav-ink);
+      background: var(--nav);
+      font-size: 9px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .sample-nav span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sample-nav b {
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--nav-dot-radius, 999px);
+      background: var(--accent);
+    }
+
+    .sample-body {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 0;
+      padding: 10px;
+    }
+
     .panel {
       position: relative;
       display: grid;
-      place-items: center;
+      justify-items: center;
+      align-content: center;
+      gap: 7px;
       width: min(76%, 150px);
-      min-height: 66px;
+      min-height: 78px;
+      padding: 10px;
       border: 1px solid var(--border);
       border-radius: var(--panel-radius);
       color: var(--ink);
@@ -161,9 +222,22 @@
       pointer-events: none;
     }
 
+    .panel-copy {
+      width: 100%;
+      margin: 0;
+      color: var(--muted-ink);
+      font-family: var(--font);
+      font-size: var(--copy-size, 14px);
+      font-weight: var(--copy-weight, 500);
+      line-height: 1.2;
+      text-align: center;
+      letter-spacing: 0;
+    }
+
     button {
       min-width: 86px;
       min-height: 34px;
+      padding: 0 14px;
       border: 1px solid var(--button-border, transparent);
       border-radius: var(--button-radius);
       color: var(--button-ink);
@@ -199,7 +273,7 @@
       }
 
       .swatch {
-        min-height: 104px;
+        min-height: 124px;
       }
 
       .panel {
@@ -212,13 +286,24 @@
   <main>
     <header>
       <h1>Styler Choose</h1>
-      <p class="note">Pick one direction by number or name. Each sample is reduced to page background, one panel, and one button so the structural style stays easy to compare.</p>
+      <p class="note">Pick one direction by number or name. Each sample shows core palette colors, a pseudo-navbar, one panel, panel text, and one button so the structural style stays easy to compare.</p>
     </header>
 
     <section class="grid" aria-label="Generated style samples">
       <!--<article class="sample">
         <div class="sample-title"><span>Style name</span><code>01</code></div>
-        <div class="swatch s1"><div class="panel"><button>Button text</button></div></div>
+        <div class="palette" aria-label="Core palette">
+          <span style="--c:#111"></span><span style="--c:#222"></span><span style="--c:#fff"></span><span style="--c:#7df"></span><span style="--c:#999"></span>
+        </div>
+        <div class="swatch s1">
+          <div class="sample-nav"><span>Sample nav</span><b aria-hidden="true"></b></div>
+          <div class="sample-body">
+            <div class="panel">
+              <p class="panel-copy">Panel text sample</p>
+              <button>Button text</button>
+            </div>
+          </div>
+        </div>
       </article>!-->
     </section>
   </main>
