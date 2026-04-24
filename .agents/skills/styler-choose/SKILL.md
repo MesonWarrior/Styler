@@ -26,12 +26,35 @@ Use this skill to create a temporary selection surface for visual style explorat
 
 The chooser file must be standalone and open directly in a browser. It should contain a grid of 18 rectangular samples arranged as 6 columns by 3 rows on desktop, with responsive wrapping on smaller screens.
 
-Each sample should include:
+Each sample is a miniature web page, not a decorative mood tile. The structure is strict:
+
+- Each style gets one rectangular sample viewport.
+- The sample viewport background represents that style's page background.
+- Centered inside that viewport is exactly one standard panel that would plausibly appear on a real web page using that style.
+- Centered inside the panel is exactly one button.
+- The button contains text.
+- The visual sample must not include additional decorative geometry, abstract shapes, motifs, mock charts, faux diagrams, extra UI widgets, or pseudo-element ornaments unless the selected style context explicitly requires that exact language for real product UI.
+- Variation should come from realistic page background, panel surface, border language, radius, typography, contrast, and button treatment.
+
+Each sample must also include:
 
 - A visible number from 01 to 18.
 - A short memorable style name.
-- They should contain ONLY one panel element, with one button with text inside the panel.
-- Enough variation in palette, contrast, radius, border language, typography, and button treatment to judge style diversity quickly.
+
+Place the number and name as a small neutral selection label that does not become part of the miniature page design. The label must not add another panel, badge, pill, geometric shape, or decorative layer.
+
+Recommended DOM shape per sample:
+
+```html
+<article class="sample sample-01" aria-label="01 Style Name">
+  <span class="sample-label">01 Style Name</span>
+  <div class="panel">
+    <button>Button text</button>
+  </div>
+</article>
+```
+
+The `.sample` is the page viewport, `.panel` is the only panel element, and `button` is the only control inside the panel.
 
 ## Guardrails
 
@@ -39,3 +62,5 @@ Each sample should include:
 - Do not clutter `.styler/` with multiple chooser galleries.
 - Keep chooser samples primitive; save detailed implementation effort for the user's chosen sample.
 - Please don't make a square pattern on the background of the body and other elements.
+- Do not use CSS pseudo-elements to add visual content inside samples. Use them only for nonvisual helpers if absolutely necessary.
+- Do not style the sample viewport itself as a card or panel. It is the page background for that style.

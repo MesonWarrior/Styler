@@ -74,4 +74,5 @@ Do not use external CDNs, external fonts, remote images, or build steps unless t
 - Make the HTML preview aesthetically complete enough to judge the style at a glance.
 - Keep file paths exactly under `.styler/<style-name>/`.
 - After writing files, mention the generated style name and paths.
-- Please don't make a square pattern on the background of the body and other elements.
+- Don't make a square pattern on the background of the body and other elements.
+- Don't use SVG visuals unless they're related to charts or other standard website elements.
