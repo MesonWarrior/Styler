@@ -1,0 +1,4 @@
+interface:
+  display_name: "Styler Choose"
+  short_description: "Generate a grid of style options before making a full style."
+  default_prompt: "Use styler-choose to generate style samples I can choose from, then turn my chosen sample into a complete style."

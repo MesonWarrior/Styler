@@ -372,9 +372,86 @@ STYLE_TEMPLATES = [
         },
         "avoid": {"neon", "cute", "industrial", "decorative"},
     },
+    {
+        "intent": "dark archival instrument panel with museum rigor and live system pressure",
+        "allow": {
+            "archive",
+            "dark",
+            "data",
+            "dense",
+            "hardware",
+            "museum",
+            "operational",
+            "precise",
+            "signal",
+            "tactile",
+        },
+        "avoid": {"paper", "pastel", "soft_app", "cute", "decorative"},
+    },
+    {
+        "intent": "bold control-room interface where chromatic status and dense structure carry the identity",
+        "allow": {
+            "chromatic",
+            "cool",
+            "dark",
+            "data",
+            "dense",
+            "hardware",
+            "industrial",
+            "operational",
+            "precise",
+            "signal",
+        },
+        "avoid": {"paper", "pastel", "luxury", "warm", "soft_app"},
+    },
+    {
+        "intent": "high-contrast editorial tool with severe typography and one assertive color system",
+        "allow": {
+            "chromatic",
+            "creative",
+            "dark",
+            "editorial",
+            "expressive",
+            "modular",
+            "precise",
+            "premium",
+            "signal",
+        },
+        "avoid": {"civic", "paper", "pastel", "cute", "soft_app"},
+    },
 ]
 
 PALETTE_BASES = [
+    {
+        "text": "green-black instrument glass, porcelain readouts, aged brass rules, active lime, and signal cyan",
+        "tags": {"archive", "dark", "data", "hardware", "museum", "signal", "precise"},
+        "rule": "archive_console_dark",
+    },
+    {
+        "text": "black enamel, optic white, acid chartreuse controls, petroleum blue panels, and clipped red faults",
+        "tags": {"chromatic", "dark", "hardware", "industrial", "operational", "signal"},
+        "rule": "dark_signal",
+    },
+    {
+        "text": "ink black, silver labels, cobalt rails, volt green state, and fuchsia exception marks",
+        "tags": {"chromatic", "dark", "data", "creative", "precise", "signal"},
+        "rule": "dark_chromatic",
+    },
+    {
+        "text": "deep bottle green, ice text, brass dividers, cyan telemetry, and lime confirmation",
+        "tags": {"archive", "cool", "dark", "data", "hardware", "signal"},
+        "rule": "archive_console_dark",
+    },
+    {
+        "text": "oxide black, cold white, hazard yellow, oxidized copper, and electric blue utility marks",
+        "tags": {"chromatic", "dark", "industrial", "hardware", "operational", "signal"},
+        "rule": "industrial_dark_chroma",
+    },
+    {
+        "text": "white field, black ink, saturated cobalt structure, hot vermilion decisions, and mint confirmation",
+        "tags": {"chromatic", "clear", "creative", "editorial", "signal", "precise"},
+        "rule": "editorial_high_chroma",
+    },
     {
         "text": "limestone, graphite, bone, and a generated vivid action accent",
         "tags": {"warm", "paper", "neutral", "signal"},
@@ -554,6 +631,8 @@ ACCENT_BEHAVIOR = [
     {"text": "use colored surfaces only for transient states, never as decorative background fields", "tags": {"clear", "data", "quiet", "operational"}},
     {"text": "one vivid diagnostic color can spike against otherwise muted surfaces", "tags": {"hardware", "signal", "data", "industrial"}},
     {"text": "accent color should feel like ink, tape, enamel, or signal paint, not a glow", "tags": {"analog", "craft", "hardware", "paper"}},
+    {"text": "one assertive hue may own active controls, rails, and state markers when the base stays disciplined", "tags": {"chromatic", "dark", "signal", "creative"}},
+    {"text": "high-chroma color is allowed to define the system if it is tied to state, orientation, or command priority", "tags": {"chromatic", "data", "operational", "signal"}},
 ]
 
 TYPOGRAPHY = [
@@ -619,6 +698,8 @@ SURFACES = [
     {"text": "split-tone utility surfaces where action zones are colored but content remains neutral", "tags": {"clear", "consumer", "operational", "signal"}},
     {"text": "inset control wells with plain backgrounds and high-contrast active outlines", "tags": {"hardware", "precise", "trust", "tactile"}},
     {"text": "chromatic side rails paired with quiet reading surfaces", "tags": {"creative", "editorial", "premium", "clear"}},
+    {"text": "black instrument panels with brass, nickel, or enamel dividers and vivid state inserts", "tags": {"archive", "dark", "hardware", "museum", "signal"}},
+    {"text": "severe high-contrast planes where one saturated structural color replaces polite neutrals", "tags": {"chromatic", "dark", "creative", "precise", "signal"}},
 ]
 
 MOTIFS = [
@@ -636,6 +717,8 @@ MOTIFS = [
     {"text": "warning chevrons used only in blocked or destructive states", "tags": {"industrial", "hardware", "signal", "operational"}},
     {"text": "subtle chart baselines and reference bands behind quantitative content", "tags": {"data", "market", "clear", "precise"}},
     {"text": "small maker marks, edition tags, and object provenance chips", "tags": {"craft", "premium", "consumer", "archive"}},
+    {"text": "slanted status tickets, instrument serials, and live readout brackets", "tags": {"archive", "dark", "hardware", "signal"}},
+    {"text": "oversized color-coded rails that behave like navigation hardware, not decoration", "tags": {"chromatic", "creative", "operational", "signal"}},
 ]
 
 INTERACTIONS = [
@@ -683,6 +766,13 @@ CONSTRAINTS = [
     {"text": "avoid oversized marketing hero type inside tool surfaces", "tags": {"operational", "data", "dense", "clear"}},
     {"text": "avoid one-note beige, slate, or purple palettes", "tags": {"quiet", "premium", "clear", "consumer"}},
     {"text": "avoid motion that changes layout while the user is scanning data", "tags": {"data", "market", "operational", "trust"}},
+    {"text": "avoid beige as the default refuge; if warm neutrals appear, interrupt them with cool, dark, or high-chroma structure", "tags": {"warm", "paper", "neutral", "clear"}},
+    {"text": "avoid making every bold direction merely a tiny accent on neutral cards", "tags": {"chromatic", "dark", "signal", "creative"}},
+]
+
+GLOBAL_CONSTRAINTS = [
+    "do not default to beige, cream, tan, oatmeal, or parchment as the dominant personality unless the request explicitly asks for paper warmth",
+    "make at least one design axis feel specific and memorable: palette contrast, typography, geometry, material language, or component signature",
 ]
 
 ERA_ATTITUDES = [
@@ -911,13 +1001,13 @@ MODIFIERS = {
 MODIFIERS_INCLUSION_CHANCE = 0.20
 
 PALETTE_FAMILY_WEIGHTS = {
-    "dark": 1.20,
-    "chromatic": 1.25,
+    "dark": 1.35,
+    "chromatic": 1.45,
     "cool": 1.10,
-    "industrial": 1.05,
+    "industrial": 1.15,
     "earth": 0.95,
     "light_neutral": 0.90,
-    "warm_paper": 0.70,
+    "warm_paper": 0.52,
 }
 
 WARM_PAPER_KEYWORDS = {
@@ -1047,13 +1137,15 @@ def palette_family(item):
 
     if "dark" in tags or any(keyword in corpus for keyword in DARK_PALETTE_KEYWORDS):
         return "dark"
-    if any(keyword in corpus for keyword in WARM_PAPER_KEYWORDS):
-        return "warm_paper"
+    if "chromatic" in tags:
+        return "chromatic"
     if len({"creative", "museum", "signal"} & tags) >= 2 or (
         any(keyword in corpus for keyword in CHROMATIC_PALETTE_KEYWORDS)
         and len({"premium", "signal", "creative", "museum", "editorial"} & tags) >= 2
     ):
         return "chromatic"
+    if any(keyword in corpus for keyword in WARM_PAPER_KEYWORDS):
+        return "warm_paper"
     if {"industrial", "hardware"} & tags:
         return "industrial"
     if {"craft", "warm"} <= tags or "earth" in corpus:
@@ -1212,12 +1304,36 @@ def dynamic_palette_text(rng, palette):
             f"generated {telemetry}, and generated {fault}; rule: cold signal plus sharp exception color"
         )
 
+    if rule == "archive_console_dark":
+        live = color_phrase(rng, "live accent", [(76, 112), (172, 204)], (70, 96), (48, 66))
+        secondary = color_phrase(rng, "secondary signal", [(176, 210), (38, 52)], (52, 78), (46, 64))
+        return (
+            "green-black instrument glass, porcelain readouts, aged brass or nickel rules, "
+            f"generated {live}, and generated {secondary}; rule: archive can be dark, sharp, and operational rather than paper-beige"
+        )
+
     if rule == "industrial_warning":
         work = color_phrase(rng, "work surface hue", (78, 145), (18, 38), (34, 48))
         warning = color_phrase(rng, "industrial warning", (34, 58), (72, 94), (48, 64))
         return (
             "ash, basalt, ice or bone, blackened steel text, "
             f"generated {work}, and generated {warning}; rule: muted utility plus high-visibility amber/yellow"
+        )
+
+    if rule == "industrial_dark_chroma":
+        utility = color_phrase(rng, "utility mark", [(182, 224), (258, 292)], (58, 88), (42, 58))
+        warning = color_phrase(rng, "hazard mark", [(38, 58), (8, 22)], (76, 96), (48, 64))
+        return (
+            "oxide black, cold white, gunmetal planes, oxidized copper dividers, "
+            f"generated {utility}, and generated {warning}; rule: industrial color may be loud when it behaves like safety hardware"
+        )
+
+    if rule == "editorial_high_chroma":
+        structure = color_phrase(rng, "structural color", [(204, 236), (272, 310), (338, 12)], (72, 96), (42, 58))
+        state = color_phrase(rng, "state color", [(84, 136), (164, 196), (18, 42)], (62, 92), (44, 62))
+        return (
+            "white or black field, severe ink text, one saturated structural hue, "
+            f"generated {structure}, and generated {state}; rule: editorial restraint can still use unapologetic color blocks"
         )
 
     if rule == "science_clean":
@@ -1349,7 +1465,10 @@ def main():
     )
     modifier_allow = combined_allow | set(coherence_tags)
     composition_rules = pick_many_compatible(rng, COMPOSITION_RULES, modifier_allow, avoid, 3)
-    constraints = pick_many_compatible(rng, CONSTRAINTS, modifier_allow, avoid, 3)
+    constraints = GLOBAL_CONSTRAINTS + [
+        text(constraint)
+        for constraint in pick_many_compatible(rng, CONSTRAINTS, modifier_allow, avoid, 3)
+    ]
     modifiers = {key: text(item) for key, item in modifiers_items.items()}
 
     context = {
@@ -1369,7 +1488,7 @@ def main():
         "motif_prompt": text(motif),
         "interaction_prompt": text(interaction),
         "composition_rules": [text(rule) for rule in composition_rules],
-        "constraints": [text(constraint) for constraint in constraints],
+        "constraints": constraints,
         "modifiers": modifiers,
         "variation_index": rng.randint(1000, 9999),
     }
