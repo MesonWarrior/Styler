@@ -8,7 +8,7 @@ description: Generate a complete visual style direction for websites from user p
 ## Workflow
 
 1. Gather the user's explicit preferences: audience, domain, tone, constraints, dislikes, accessibility needs, and any existing brand cues. If details are missing, make reasonable assumptions and record them in `style.md`.
-2. Run `scripts/random_style_context.py` from this skill before inventing the style. Treat its output as required creative input, not decoration.
+2. Run `scripts/random_style_context.py` from this skill before inventing the style. Treat its output as required creative input, not decoration. If style contexts have already been generated via `/styler-choose` skill and the user has selected a specific one, then use the user-selected context instead of this step.
 3. Synthesize a style that combines the user's wishes with the random context. Let user requirements win when there is conflict, but preserve at least three random-context influences.
 4. Create a URL-safe, lowercase `style-name` from the style concept, such as `quiet-signal`, `civic-neon`, or `paper-console`. If the user provided a name, normalize it.
 5. Write `.styler/<style-name>/style.md` in the current project or user-specified target directory.
