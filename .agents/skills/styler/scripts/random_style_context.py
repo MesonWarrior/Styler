@@ -708,6 +708,9 @@ SURFACES = [
     {"text": "chromatic side rails or masked gradients paired with quiet reading surfaces", "tags": {"creative", "editorial", "premium", "clear"}},
     {"text": "black instrument panels with brass, nickel, or enamel dividers and vivid state inserts", "tags": {"archive", "dark", "hardware", "museum", "signal"}},
     {"text": "severe high-contrast planes where one saturated structural color replaces polite neutrals", "tags": {"chromatic", "dark", "creative", "precise", "signal"}},
+    {"text": "embossed control surfaces with inset highlight edges, dark lower bevels, and flat content zones", "tags": {"hardware", "tactile", "premium", "precise"}},
+    {"text": "metallic gradient controls with white highlight stops, restrained borders, and non-decorative state roles", "tags": {"premium", "hardware", "signal", "tactile"}},
+    {"text": "pressed paper or leather-like panels with shallow debossed labels and clean digital content fields", "tags": {"craft", "archive", "tactile", "warm"}},
 ]
 
 MOTIFS = [
@@ -719,6 +722,7 @@ MOTIFS = [
     {"text": "route fragments, waypoint dots, and compass-like orientation marks", "tags": {"map", "operational", "signal", "data"}},
     {"text": "status LEDs translated into flat dots, tiny glow rings, and inline labels", "tags": {"hardware", "data", "signal", "operational"}},
     {"text": "stitched or taped separators rendered as simple CSS borders", "tags": {"craft", "analog", "tactile", "warm"}},
+    {"text": "embossed seals, inset cartouches, and shallow stamped labels used only for provenance or state", "tags": {"archive", "premium", "tactile", "museum"}},
     {"text": "lab sample IDs, specimen bands, and tiny measurement scales", "tags": {"science", "data", "archive", "precise"}},
     {"text": "thumbnail contact sheets with strong captions and batch markers", "tags": {"creative", "editorial", "modular", "premium"}},
     {"text": "fold indicators and page tabs without skeuomorphic paper shadows", "tags": {"paper", "archive", "tactile", "quiet"}},
@@ -732,6 +736,7 @@ MOTIFS = [
 INTERACTIONS = [
     {"text": "snappy focus rings with visible offset and no color-only state changes", "tags": {"clear", "civic", "trust", "operational"}},
     {"text": "pressed states feel tactile through border and transform changes under 1px", "tags": {"hardware", "tactile", "operational", "craft"}},
+    {"text": "active states use shallow inset relief, highlight-to-shadow edges, and text labels rather than glow alone", "tags": {"hardware", "tactile", "premium", "clear"}},
     {"text": "hover states change border weight or background tint before changing hue", "tags": {"quiet", "precise", "premium", "clear"}},
     {"text": "progressive reveal uses height and opacity under 180ms with reduced-motion fallback", "tags": {"clear", "consumer", "spacious", "trust"}},
     {"text": "state language is explicit: idle, selected, pending, warning, blocked, complete", "tags": {"data", "operational", "civic", "market"}},
@@ -842,6 +847,9 @@ MATERIAL_LANGUAGE = [
     {"text": "dense black terminal surfaces softened by high-quality typography", "tags": {"data", "market", "dense", "cool"}},
     {"text": "museum plinth neutrality with tactile metadata outside objects", "tags": {"museum", "premium", "quiet", "archive"}},
     {"text": "map paper, waterproof field labels, and durable status markings", "tags": {"map", "analog", "operational", "signal"}},
+    {"text": "brushed metal, white-highlight gradients, and shallow embossed component edges", "tags": {"hardware", "premium", "tactile", "precise"}},
+    {"text": "lacquered dark surfaces with gilded gradient rules and debossed labels", "tags": {"dark", "archive", "premium", "tactile"}},
+    {"text": "pressed paper stock with blind-embossed section marks and restrained ink color", "tags": {"paper", "craft", "archive", "quiet"}},
 ]
 
 GEOMETRY_SYSTEMS = [
@@ -963,6 +971,7 @@ ACCESSIBILITY_POSTURE = [
 COMPONENT_SIGNATURES = [
     {"text": "one signature component uses a clipped index corner while standard panels stay rectangular", "tags": {"modular", "paper", "creative", "precise"}},
     {"text": "primary buttons include a small leading state mark, not only a color fill", "tags": {"signal", "accessibility", "clear", "operational"}},
+    {"text": "primary controls use a subtle top-light gradient and inset embossing while secondary controls remain flat", "tags": {"hardware", "tactile", "premium", "signal"}},
     {"text": "filters look like ledger rows with counts fixed to the right edge", "tags": {"archive", "data", "dense", "paper"}},
     {"text": "cards become object plates with metadata outside the image/content frame", "tags": {"museum", "consumer", "premium", "quiet"}},
     {"text": "alerts use a left rule, icon, and plain-language severity label", "tags": {"civic", "trust", "signal", "clear"}},
@@ -972,6 +981,7 @@ COMPONENT_SIGNATURES = [
     {"text": "drawers have clear handles, stable widths, and no floating-card stacking", "tags": {"operational", "modular", "clear", "trust"}},
     {"text": "search results show why each result matched using short inline markers", "tags": {"archive", "consumer", "data", "clear"}},
     {"text": "badges are limited to status and provenance, not decorative categories", "tags": {"trust", "archive", "quiet", "premium"}},
+    {"text": "status badges feel stamped into the surface with a light upper edge and darker lower edge", "tags": {"archive", "tactile", "premium", "signal"}},
     {"text": "empty states include one primary next action and one diagnostic detail", "tags": {"operational", "civic", "data", "clear"}},
 ]
 
