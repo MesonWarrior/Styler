@@ -459,7 +459,7 @@ PALETTE_BASES = [
     },
     {"text": "mist gray, black ink, weathered teal, and dull brass markers", "tags": {"cool", "archive", "analog", "premium"}},
     {
-        "text": "porcelain white, slate, a generated calm civic color, and soft warm state color",
+        "text": "porcelain white, slate, milk-glass control surfaces, a generated calm civic color, and soft warm state color",
         "tags": {"civic", "trust", "quiet", "warm"},
         "rule": "civic_trust",
     },
@@ -470,7 +470,7 @@ PALETTE_BASES = [
         "rule": "warm_neutral_accent",
     },
     {
-        "text": "blue-gray concrete, off-white panels, and generated navigation signal color",
+        "text": "blue-gray concrete, off-white panels, a narrow route gradient, and generated navigation signal color",
         "tags": {"cool", "map", "signal", "operational"},
         "rule": "cool_operational_signal",
     },
@@ -484,7 +484,7 @@ PALETTE_BASES = [
         "tags": {"cool", "data", "signal", "precise"},
         "rule": "data_telemetry",
     },
-    {"text": "chalk white, carbon, sage, and oxblood emphasis", "tags": {"premium", "editorial", "neutral", "quiet"}},
+    {"text": "chalk white, carbon, sage, oxblood emphasis, and a low-sheen paper grain", "tags": {"premium", "editorial", "neutral", "quiet"}},
     {
         "text": "sandstone, ink, faded denim, and generated warm affordance color",
         "tags": {"warm", "civic", "paper", "trust"},
@@ -492,7 +492,7 @@ PALETTE_BASES = [
     },
     {"text": "graphite, steel blue, ceramic white, and low-saturation mint feedback", "tags": {"cool", "data", "trust", "clear"}},
     {"text": "blackened green, fog, pewter, and one pale lime diagnostic accent", "tags": {"hardware", "data", "signal", "cool"}},
-    {"text": "milk glass, aubergine ink, desaturated rose, and polished nickel", "tags": {"premium", "editorial", "consumer", "quiet"}},
+    {"text": "milk glass, aubergine ink, desaturated rose, polished nickel, and soft reflection lines", "tags": {"premium", "editorial", "consumer", "quiet"}},
     {
         "text": "canvas, deep navy text, tobacco linework, and generated archival warning ink",
         "tags": {"archive", "analog", "paper", "warm"},
@@ -557,8 +557,8 @@ PALETTE_BASES = [
         "tags": {"consumer", "craft", "warm", "clear"},
         "rule": "craft_earth",
     },
-    {"text": "blueprint navy, drafting white, graphite, and measured orange construction cues", "tags": {"creative", "hardware", "precise", "cool"}},
-    {"text": "cloud white, basalt text, sea-glass green, and maroon consequence states", "tags": {"trust", "consumer", "quiet", "clear"}},
+    {"text": "blueprint navy, drafting white, graphite, measured orange construction cues, and masked drawing layers", "tags": {"creative", "hardware", "precise", "cool"}},
+    {"text": "cloud white, basalt text, sea-glass green, maroon consequence states, and shallow translucent depth cues", "tags": {"trust", "consumer", "quiet", "clear"}},
     {
         "text": "oxide red, bone, blackened steel, and generated completion indicator",
         "tags": {"industrial", "tactile", "warm", "signal"},
@@ -574,8 +574,8 @@ PALETTE_BASES = [
         "tags": {"paper", "civic", "clear", "trust"},
         "rule": "warm_paper_accent",
     },
-    {"text": "graphite green, mist, matte nickel, and clipped orange active controls", "tags": {"hardware", "operational", "cool", "tactile"}},
-    {"text": "linen, espresso ink, eucalyptus gray, and small raspberry selection states", "tags": {"consumer", "premium", "warm", "quiet"}},
+    {"text": "graphite green, mist, matte nickel, clipped orange active controls, and non-glossy reflection edges", "tags": {"hardware", "operational", "cool", "tactile"}},
+    {"text": "linen, espresso ink, eucalyptus gray, small raspberry selection states, and a quiet fabric-grain pattern", "tags": {"consumer", "premium", "warm", "quiet"}},
     {
         "text": "off-black, moon white, generated muted data hue, and generated diff indicators",
         "tags": {"market", "data", "dense", "signal"},
@@ -628,8 +628,8 @@ ACCENT_BEHAVIOR = [
     {"text": "bright color is capped at 8% of the screen and reserved for action or state", "tags": {"clear", "operational", "quiet", "trust"}},
     {"text": "accent appears as thin rules, small badges, and selected controls rather than large fills", "tags": {"precise", "editorial", "archive", "premium"}},
     {"text": "warnings and destructive actions use separate hues from the primary action color", "tags": {"civic", "data", "trust", "operational"}},
-    {"text": "use colored surfaces only for transient states, never as decorative background fields", "tags": {"clear", "data", "quiet", "operational"}},
-    {"text": "one vivid diagnostic color can spike against otherwise muted surfaces", "tags": {"hardware", "signal", "data", "industrial"}},
+    {"text": "use colored surfaces or tonal gradients only for transient states, never as decorative background fields", "tags": {"clear", "data", "quiet", "operational"}},
+    {"text": "one vivid diagnostic color or narrow heat-gradient can spike against otherwise muted surfaces", "tags": {"hardware", "signal", "data", "industrial"}},
     {"text": "accent color should feel like ink, tape, enamel, or signal paint, not a glow", "tags": {"analog", "craft", "hardware", "paper"}},
     {"text": "one assertive hue may own active controls, rails, and state markers when the base stays disciplined", "tags": {"chromatic", "dark", "signal", "creative"}},
     {"text": "high-chroma color is allowed to define the system if it is tied to state, orientation, or command priority", "tags": {"chromatic", "data", "operational", "signal"}},
@@ -672,32 +672,32 @@ TYPOGRAPHY = [
 
 LAYOUTS = [
     {"text": "asymmetric 12-column grid with a persistent context rail and dense content lanes", "tags": {"dense", "data", "operational", "modular"}},
-    {"text": "full-width bands, thin section dividers, and compact interactive islands", "tags": {"civic", "clear", "spacious", "trust"}},
-    {"text": "editorial stack with oversized first object and precise supporting controls", "tags": {"editorial", "premium", "spacious", "paper"}},
+    {"text": "full-width bands, thin section dividers, compact interactive islands, and transparent overlay slots", "tags": {"civic", "clear", "spacious", "trust"}},
+    {"text": "editorial stack with oversized first object, masked media layers, and precise supporting controls", "tags": {"editorial", "premium", "spacious", "paper"}},
     {"text": "split workbench: primary canvas, right-side inspector, and bottom status strip", "tags": {"creative", "hardware", "operational", "tactile"}},
     {"text": "ledger-like rows, sticky filters, and measured gutters instead of floating cards", "tags": {"archive", "data", "paper", "dense"}},
     {"text": "map-deck layout with overview pane, route list, and anchored detail drawer", "tags": {"map", "data", "operational", "precise"}},
     {"text": "modular panel grid with hairline dividers and strong alignment anchors", "tags": {"modular", "data", "precise", "clear"}},
     {"text": "catalog layout with image-led rhythm, compact facets, and provenance side notes", "tags": {"museum", "archive", "premium", "editorial"}},
     {"text": "single-page tool layout with sticky command bar and progressive detail panes", "tags": {"operational", "clear", "tactile", "dense"}},
-    {"text": "mobile-first stacked controls that expand into instrument panels on desktop", "tags": {"clear", "consumer", "operational", "spacious"}},
+    {"text": "mobile-first stacked controls that expand into layered instrument panels on desktop", "tags": {"clear", "consumer", "operational", "spacious"}},
     {"text": "dashboard grid with calm gutters, fixed-height status cells, and no nested cards", "tags": {"data", "dense", "market", "precise"}},
     {"text": "portfolio-browser layout with quiet whitespace, sharp captions, and grounded navigation", "tags": {"creative", "editorial", "premium", "spacious"}},
 ]
 
 SURFACES = [
-    {"text": "matte panels with 1px borders, shallow shadows only for active overlays", "tags": {"clear", "operational", "quiet", "trust"}},
-    {"text": "paper-like surfaces with visible dividers, stamp-like labels, and no faux texture", "tags": {"archive", "paper", "analog", "editorial"}},
+    {"text": "matte panels with 1px borders, shallow shadows only for active overlays, and a clear depth scale", "tags": {"clear", "operational", "quiet", "trust"}},
+    {"text": "paper-like surfaces with visible dividers, stamp-like labels, honest grain, and no faux texture", "tags": {"archive", "paper", "analog", "editorial"}},
     {"text": "enamel or powder-coated hardware feel with beveled focus states kept subtle", "tags": {"hardware", "industrial", "tactile", "signal"}},
     {"text": "flat editorial surfaces with typographic contrast carrying most hierarchy", "tags": {"editorial", "premium", "spacious", "quiet"}},
     {"text": "dense table surfaces with alternating row tint under 4% contrast delta", "tags": {"data", "dense", "market", "operational"}},
     {"text": "modular sheets with clipped corners on only one recurring component type", "tags": {"creative", "modular", "precise", "tactile"}},
-    {"text": "public-service panels with high contrast, clear grouping, and broad tap targets", "tags": {"civic", "clear", "trust", "spacious"}},
-    {"text": "catalog plinths: white space, low borders, and metadata placed outside image areas", "tags": {"museum", "premium", "archive", "quiet"}},
+    {"text": "public-service panels with high contrast, clear grouping, broad tap targets, and transparent status overlays", "tags": {"civic", "clear", "trust", "spacious"}},
+    {"text": "catalog plinths: white space, low borders, milk-glass depth, and metadata placed outside image areas", "tags": {"museum", "premium", "archive", "quiet"}},
     {"text": "dark solid planes with crisp dividers and colored state rails", "tags": {"dark", "cool", "data", "signal"}},
     {"text": "split-tone utility surfaces where action zones are colored but content remains neutral", "tags": {"clear", "consumer", "operational", "signal"}},
     {"text": "inset control wells with plain backgrounds and high-contrast active outlines", "tags": {"hardware", "precise", "trust", "tactile"}},
-    {"text": "chromatic side rails paired with quiet reading surfaces", "tags": {"creative", "editorial", "premium", "clear"}},
+    {"text": "chromatic side rails or masked gradients paired with quiet reading surfaces", "tags": {"creative", "editorial", "premium", "clear"}},
     {"text": "black instrument panels with brass, nickel, or enamel dividers and vivid state inserts", "tags": {"archive", "dark", "hardware", "museum", "signal"}},
     {"text": "severe high-contrast planes where one saturated structural color replaces polite neutrals", "tags": {"chromatic", "dark", "creative", "precise", "signal"}},
 ]
@@ -709,7 +709,7 @@ MOTIFS = [
     {"text": "calibration ticks, rulers, and small coordinate labels", "tags": {"hardware", "map", "science", "precise"}},
     {"text": "museum accession numbers and placard-like captions", "tags": {"museum", "archive", "editorial", "trust"}},
     {"text": "route fragments, waypoint dots, and compass-like orientation marks", "tags": {"map", "operational", "signal", "data"}},
-    {"text": "status LEDs translated into flat dots and inline labels", "tags": {"hardware", "data", "signal", "operational"}},
+    {"text": "status LEDs translated into flat dots, tiny glow rings, and inline labels", "tags": {"hardware", "data", "signal", "operational"}},
     {"text": "stitched or taped separators rendered as simple CSS borders", "tags": {"craft", "analog", "tactile", "warm"}},
     {"text": "lab sample IDs, specimen bands, and tiny measurement scales", "tags": {"science", "data", "archive", "precise"}},
     {"text": "thumbnail contact sheets with strong captions and batch markers", "tags": {"creative", "editorial", "modular", "premium"}},
@@ -739,7 +739,7 @@ INTERACTIONS = [
 ]
 
 COMPOSITION_RULES = [
-    {"text": "prefer borders and spacing over heavy shadows", "tags": {"quiet", "clear", "paper", "operational"}},
+    {"text": "prefer borders, spacing, and shallow depth over heavy shadows", "tags": {"quiet", "clear", "paper", "operational"}},
     {"text": "keep radius modest: 2px to 8px, with one sharper signature component", "tags": {"precise", "hardware", "editorial", "modular"}},
     {"text": "avoid centered hero symmetry unless the domain specifically needs ceremony", "tags": {"editorial", "creative", "operational", "archive"}},
     {"text": "make controls compact but keep hit targets accessible", "tags": {"dense", "data", "market", "operational"}},
@@ -748,7 +748,7 @@ COMPOSITION_RULES = [
     {"text": "use whitespace as grouping, not as a replacement for hierarchy", "tags": {"spacious", "editorial", "premium", "trust"}},
     {"text": "cap simultaneous accent hues at two plus neutral state colors", "tags": {"clear", "signal", "trust", "quiet"}},
     {"text": "do not put cards inside cards; use bands, panels, or rows instead", "tags": {"modular", "operational", "data", "clear"}},
-    {"text": "reserve illustration for content or state, not generic decoration", "tags": {"civic", "consumer", "trust", "premium"}},
+    {"text": "reserve illustration, pattern, and texture for content or state, not generic decoration", "tags": {"civic", "consumer", "trust", "premium"}},
     {"text": "make tables and lists feel intentionally designed, not default browser output", "tags": {"data", "dense", "archive", "market"}},
     {"text": "give one recurring element an unexpected silhouette without spreading it everywhere", "tags": {"creative", "tactile", "premium", "editorial"}},
 ]
@@ -759,7 +759,7 @@ CONSTRAINTS = [
     {"text": "avoid bright color covering large surfaces", "tags": {"signal", "data", "trust", "premium"}},
     {"text": "avoid rounded pill overload", "tags": {"precise", "hardware", "editorial", "operational"}},
     {"text": "avoid decorative whitespace that reduces workflow density", "tags": {"dense", "data", "operational", "market"}},
-    {"text": "avoid faux skeuomorphic textures; imply material through rhythm and edges", "tags": {"analog", "paper", "hardware", "craft"}},
+    {"text": "avoid faux skeuomorphic textures; imply material through rhythm, edges, grain, and restrained sheen", "tags": {"analog", "paper", "hardware", "craft"}},
     {"text": "avoid cute empty states unless the user explicitly asks for playful tone", "tags": {"civic", "operational", "trust", "archive"}},
     {"text": "avoid tiny low-contrast metadata", "tags": {"archive", "museum", "data", "accessibility"}},
     {"text": "avoid hover-only affordances for important actions", "tags": {"consumer", "civic", "trust", "accessibility"}},
@@ -776,14 +776,14 @@ GLOBAL_CONSTRAINTS = [
 ]
 
 ERA_ATTITUDES = [
-    {"text": "early web pragmatism translated through modern accessibility and spacing", "tags": {"clear", "data", "operational", "archive"}},
+    {"text": "early web pragmatism translated through modern accessibility, spacing, and explicit layer depth", "tags": {"clear", "data", "operational", "archive"}},
     {"text": "mid-century institutional order without nostalgic furniture-store cues", "tags": {"civic", "trust", "neutral", "precise"}},
     {"text": "post-industrial workshop discipline with crisp digital affordances", "tags": {"hardware", "industrial", "tactile", "operational"}},
     {"text": "contemporary editorial restraint with only one dramatic scale shift", "tags": {"editorial", "premium", "spacious", "quiet"}},
     {"text": "near-future control room language without neon spectacle", "tags": {"data", "signal", "cool", "operational"}},
     {"text": "library catalog logic reinterpreted for fast product workflows", "tags": {"archive", "paper", "trust", "dense"}},
     {"text": "scientific field-note clarity with practical annotation systems", "tags": {"science", "analog", "data", "precise"}},
-    {"text": "utility-first mobile OS calm with stronger typographic ownership", "tags": {"consumer", "clear", "spacious", "trust"}},
+    {"text": "utility-first mobile OS calm with stronger typographic ownership and translucent hierarchy cues", "tags": {"consumer", "clear", "spacious", "trust"}},
     {"text": "maker-tool directness with exposed states and visible structure", "tags": {"creative", "hardware", "modular", "tactile"}},
     {"text": "museum conservation calm with careful object-first hierarchy", "tags": {"museum", "archive", "premium", "quiet"}},
     {"text": "transit-information confidence with rapid scanning and redundant cues", "tags": {"map", "civic", "clear", "signal"}},
@@ -820,7 +820,7 @@ REFERENCE_DOMAINS = [
 MATERIAL_LANGUAGE = [
     {"text": "uncoated paper, ink density, and clean fold logic", "tags": {"paper", "analog", "archive", "warm"}},
     {"text": "powder-coated metal edges with flat digital surfaces", "tags": {"hardware", "industrial", "tactile", "cool"}},
-    {"text": "ceramic white fields with graphite rules and enamel-like controls", "tags": {"premium", "clear", "hardware", "quiet"}},
+    {"text": "ceramic white fields with graphite rules, enamel-like controls, and opaque milk-glass depth", "tags": {"premium", "clear", "hardware", "quiet"}},
     {"text": "library board, linen tape, and catalog-card restraint", "tags": {"archive", "paper", "craft", "quiet"}},
     {"text": "matte glass only as solid color, with no blur or transparency trick", "tags": {"premium", "clear", "cool", "trust"}},
     {"text": "rubberized control surfaces and crisp screen-printed labels", "tags": {"hardware", "tactile", "industrial", "operational"}},
@@ -828,9 +828,9 @@ MATERIAL_LANGUAGE = [
     {"text": "anodized aluminum, dark etched labels, and precise dividers", "tags": {"hardware", "premium", "precise", "cool"}},
     {"text": "newsprint rhythm without fake aging or sepia wash", "tags": {"editorial", "paper", "archive", "dense"}},
     {"text": "whiteboard planning marks translated into disciplined UI annotation", "tags": {"creative", "clear", "modular", "operational"}},
-    {"text": "transit vinyl, reflective tape accents, and robust wayfinding color", "tags": {"map", "civic", "signal", "clear"}},
-    {"text": "clinical plastics and sealed seams with approachable warmth", "tags": {"science", "trust", "clear", "cool"}},
-    {"text": "canvas labels, stamped edition marks, and restrained textile cues", "tags": {"craft", "analog", "premium", "warm"}},
+    {"text": "transit vinyl, reflective tape accents, robust wayfinding color, and route gradients", "tags": {"map", "civic", "signal", "clear"}},
+    {"text": "clinical plastics, sealed seams, frosted-glass separators, and approachable warmth", "tags": {"science", "trust", "clear", "cool"}},
+    {"text": "canvas labels, stamped edition marks, restrained textile cues, and visible fiber grain", "tags": {"craft", "analog", "premium", "warm"}},
     {"text": "dense black terminal surfaces softened by high-quality typography", "tags": {"data", "market", "dense", "cool"}},
     {"text": "museum plinth neutrality with tactile metadata outside objects", "tags": {"museum", "premium", "quiet", "archive"}},
     {"text": "map paper, waterproof field labels, and durable status markings", "tags": {"map", "analog", "operational", "signal"}},
@@ -841,8 +841,8 @@ GEOMETRY_SYSTEMS = [
     {"text": "narrow vertical rails and strong horizontal scan lines", "tags": {"data", "dense", "operational", "clear"}},
     {"text": "soft rectangular geometry with squared-off active states", "tags": {"consumer", "trust", "clear", "quiet"}},
     {"text": "instrument bezels, inset tracks, and compact corner indicators", "tags": {"hardware", "tactile", "signal", "operational"}},
-    {"text": "wide editorial columns interrupted by narrow metadata gutters", "tags": {"editorial", "premium", "spacious", "archive"}},
-    {"text": "map-like nodes, route lines, and anchored detail panels", "tags": {"map", "data", "signal", "precise"}},
+    {"text": "wide editorial columns interrupted by narrow metadata gutters and masked media layers", "tags": {"editorial", "premium", "spacious", "archive"}},
+    {"text": "map-like nodes, route lines, gradient elevation bands, and anchored detail panels", "tags": {"map", "data", "signal", "precise"}},
     {"text": "dense row modules with stable heights and strict left edges", "tags": {"data", "market", "dense", "precise"}},
     {"text": "asymmetric masonry only for content previews, not core controls", "tags": {"creative", "editorial", "premium", "spacious"}},
     {"text": "stepped panels that imply progression through a workflow", "tags": {"operational", "clear", "modular", "trust"}},
@@ -871,7 +871,7 @@ DENSITY_RHYTHMS = [
 ]
 
 IMAGE_TREATMENTS = [
-    {"text": "documentary product images with exact cropping and visible scale cues", "tags": {"consumer", "premium", "clear", "trust"}},
+    {"text": "documentary product images with exact cropping, reflection control, and visible scale cues", "tags": {"consumer", "premium", "clear", "trust"}},
     {"text": "artifact scans, contact sheets, and caption-first image blocks", "tags": {"archive", "museum", "editorial", "paper"}},
     {"text": "diagrammatic overlays on real imagery, never decorative abstraction alone", "tags": {"map", "science", "data", "precise"}},
     {"text": "monochrome thumbnails with color restored only for selected or critical items", "tags": {"data", "quiet", "premium", "precise"}},
@@ -881,8 +881,8 @@ IMAGE_TREATMENTS = [
     {"text": "small field-photo strips with timestamps and location labels", "tags": {"map", "analog", "operational", "archive"}},
     {"text": "editorial hero imagery kept full-bleed only when the product remains inspectable", "tags": {"editorial", "premium", "consumer", "spacious"}},
     {"text": "no decorative stock imagery; visual assets must carry object, state, or evidence", "tags": {"civic", "trust", "operational", "clear"}},
-    {"text": "image grids use fixed ratios and stable captions to prevent layout jumping", "tags": {"creative", "consumer", "modular", "trust"}},
-    {"text": "charts and images share a common caption and annotation grammar", "tags": {"data", "editorial", "precise", "clear"}},
+    {"text": "image grids use fixed ratios, stable captions, and consistent mask shapes to prevent layout jumping", "tags": {"creative", "consumer", "modular", "trust"}},
+    {"text": "charts and images share a common caption, gradient scale, and annotation grammar", "tags": {"data", "editorial", "precise", "clear"}},
 ]
 
 ICONOGRAPHY = [
@@ -901,7 +901,7 @@ ICONOGRAPHY = [
 ]
 
 DATA_VISUALIZATION = [
-    {"text": "microcharts use baselines and labels before decorative color", "tags": {"data", "market", "precise", "clear"}},
+    {"text": "microcharts use baselines and labels before decorative color or gradients", "tags": {"data", "market", "precise", "clear"}},
     {"text": "status summaries group by severity, then recency, then owner", "tags": {"operational", "data", "trust", "dense"}},
     {"text": "maps prioritize route hierarchy and selected item context over area fills", "tags": {"map", "data", "signal", "clear"}},
     {"text": "tables have pinned identifiers, tabular numerals, and visible sort state", "tags": {"data", "dense", "market", "precise"}},
@@ -909,13 +909,13 @@ DATA_VISUALIZATION = [
     {"text": "qualitative metadata is grouped like labels rather than decorative chips", "tags": {"archive", "museum", "paper", "quiet"}},
     {"text": "comparison views show deltas with words, sign, and color together", "tags": {"consumer", "trust", "data", "accessibility"}},
     {"text": "scientific quantities keep units attached and uncertainty visible", "tags": {"science", "data", "precise", "trust"}},
-    {"text": "trend displays separate signal from alerting so warning color stays meaningful", "tags": {"signal", "operational", "data", "clear"}},
+    {"text": "trend displays separate signal gradients from alerting so warning color stays meaningful", "tags": {"signal", "operational", "data", "clear"}},
     {"text": "empty chart states preserve axes or expected scale when possible", "tags": {"data", "clear", "trust", "operational"}},
 ]
 
 MOTION_SYSTEMS = [
     {"text": "motion is mostly spatial: drawers, trays, and docked panels move predictably", "tags": {"operational", "modular", "clear", "trust"}},
-    {"text": "state changes use brief opacity and border transitions under 160ms", "tags": {"quiet", "clear", "premium", "precise"}},
+    {"text": "state changes use brief opacity, border, and sheen transitions under 160ms", "tags": {"quiet", "clear", "premium", "precise"}},
     {"text": "instrument feedback is immediate and tactile with no elastic bounce", "tags": {"hardware", "tactile", "operational", "signal"}},
     {"text": "editorial transitions are calm fades tied to reading order", "tags": {"editorial", "paper", "spacious", "quiet"}},
     {"text": "map transitions preserve orientation by keeping anchors visible", "tags": {"map", "operational", "trust", "clear"}},
@@ -1269,7 +1269,7 @@ def dynamic_palette_text(rng, palette):
         flag = color_phrase(rng, "paper flag", [(35, 62), (96, 142), (350, 18)], (46, 76), (46, 68))
         return (
             "paper neutrals, dark umber or ink text, muted clay structure, "
-            f"{annotation}, and {flag}; rule: paper base is not required to stay beige; annotation hue should break the warmth"
+            f"{annotation}, and {flag}; rule: paper base is not required to stay beige; annotation hue and visible grain should break the warmth"
         )
 
     if rule == "cool_operational_signal":
@@ -1277,7 +1277,7 @@ def dynamic_palette_text(rng, palette):
         signal = color_phrase(rng, "signal", (18, 38), (70, 92), (48, 62))
         return (
             "cool gray base, off-white panels, dark slate text, "
-            f"generated {utility}, and generated {signal}; rule: cool structure plus warm orientation cue"
+            f"generated {utility}, and generated {signal}; rule: cool structure plus warm orientation cue or route gradient"
         )
 
     if rule == "archive_annotation":
@@ -1285,7 +1285,7 @@ def dynamic_palette_text(rng, palette):
         warning = color_phrase(rng, "warning ink", (350, 18), (58, 84), (36, 52))
         return (
             "canvas or parchment base, deep navy or umber text, tobacco linework, "
-            f"{annotation}, and {warning}; rule: annotation may be cool or red, but stays ink-like"
+            f"{annotation}, and {warning}; rule: annotation may be cool or red, but stays ink-like with masked paper layers"
         )
 
     if rule == "civic_trust":
@@ -1301,7 +1301,7 @@ def dynamic_palette_text(rng, palette):
         fault = color_phrase(rng, "fault marker", [(292, 326), (346, 12)], (72, 96), (48, 62))
         return (
             "soft black, frost or pearl gray, high-contrast data text, "
-            f"generated {telemetry}, and generated {fault}; rule: cold signal plus sharp exception color"
+            f"generated {telemetry}, and generated {fault}; rule: cold signal plus masked telemetry gradient and sharp exception color"
         )
 
     if rule == "archive_console_dark":
@@ -1317,7 +1317,7 @@ def dynamic_palette_text(rng, palette):
         warning = color_phrase(rng, "industrial warning", (34, 58), (72, 94), (48, 64))
         return (
             "ash, basalt, ice or bone, blackened steel text, "
-            f"generated {work}, and generated {warning}; rule: muted utility plus high-visibility amber/yellow"
+            f"generated {work}, and generated {warning}; rule: muted utility plus high-visibility amber/yellow and controlled reflection edges"
         )
 
     if rule == "industrial_dark_chroma":
@@ -1333,7 +1333,7 @@ def dynamic_palette_text(rng, palette):
         state = color_phrase(rng, "state color", [(84, 136), (164, 196), (18, 42)], (62, 92), (44, 62))
         return (
             "white or black field, severe ink text, one saturated structural hue, "
-            f"generated {structure}, and generated {state}; rule: editorial restraint can still use unapologetic color blocks"
+            f"generated {structure}, and generated {state}; rule: editorial restraint can still use unapologetic color blocks or hard-stop gradients"
         )
 
     if rule == "science_clean":
@@ -1341,7 +1341,7 @@ def dynamic_palette_text(rng, palette):
         hazard = color_phrase(rng, "hazard amber", (34, 48), (68, 90), (52, 66))
         return (
             "surgical white, ion gray, graphite rubber text, "
-            f"generated {clean}, and generated {hazard}; rule: clinical coolness with readable escalation"
+            f"generated {clean}, and generated {hazard}; rule: clinical coolness with frosted-glass separators and readable escalation"
         )
 
     if rule == "craft_earth":
