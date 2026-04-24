@@ -22,13 +22,14 @@ Run:
 python3 .agents/skills/styler/scripts/random_style_context.py
 ```
 
-Use the returned seed and fields in `style.md`. The script intentionally uses system randomness, current time, and shuffled design vocabularies so repeated uses produce different directions.
+Use the returned seed and fields in `style.md`. The script intentionally combines a random style template with compatible palette, typography, layout, surface, motif, interaction, composition, and constraint choices so repeated uses produce different directions without clashing.
 
 The random context should affect real decisions:
 
 - Palette temperature, accent behavior, and contrast rhythm.
 - Typography attitude and density.
 - Layout geometry, spacing, motion, and surface treatment.
+- Template intent, composition rules, and compatibility/avoid tags.
 - One unexpected motif or constraint that prevents default AI taste.
 
 Do not silently ignore the random context because it feels inconvenient. If a random item conflicts with the user's preference, adapt it and explain the adaptation in `style.md`.
@@ -72,3 +73,4 @@ Do not use external CDNs, external fonts, remote images, or build steps unless t
 - Make the HTML preview aesthetically complete enough to judge the style at a glance.
 - Keep file paths exactly under `.styler/<style-name>/`.
 - After writing files, mention the generated style name and paths.
+- Please don't make a square pattern on the background of the body and other elements.

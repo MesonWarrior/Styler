@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baseline Terminal Style Preview</title>
+  <style>
+    :root {
+      --graphite-deck: #111417;
+      --carbon-panel: #171c20;
+      --slate-rail: #242b31;
+      --steel-action: #557a95;
+      --ceramic-white: #f4f7f4;
+      --fog-numeric: #aab5b4;
+      --mint-confirm: #8fc9ad;
+      --amber-drift: #d0a65e;
+      --red-cancel: #c96868;
+      --baseline-blue: #31475a;
+      --hairline: rgba(244, 247, 244, 0.13);
+      --hairline-strong: rgba(244, 247, 244, 0.24);
+      --font-ui: Inter, Aptos, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-data: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 28px;
+      --space-7: 40px;
+      --radius-control: 6px;
+      --radius-pill: 999px;
+      --border-hairline: 1px solid var(--hairline);
+      --shadow-overlay: 0 18px 48px rgba(0, 0, 0, 0.34);
+      --focus-ring: 0 0 0 2px rgba(143, 201, 173, 0.45);
+      --motion-fast: 140ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ceramic-white);
+      background:
+        linear-gradient(rgba(244, 247, 244, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 247, 244, 0.018) 1px, transparent 1px),
+        radial-gradient(circle at top right, rgba(49, 71, 90, 0.32), transparent 34rem),
+        var(--graphite-deck);
+      background-size: 100% 32px, 32px 100%, auto, auto;
+      font-family: var(--font-ui);
+      line-height: 1.35;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    select,
+    input {
+      min-height: 40px;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-color: rgba(143, 201, 173, 0.74);
+    }
+
+    .shell {
+      width: min(1280px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: var(--space-4) 0 var(--space-7);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(210px, 1fr) auto auto;
+      gap: var(--space-3);
+      align-items: center;
+      min-height: 64px;
+      padding: var(--space-3);
+      border: var(--border-hairline);
+      border-radius: var(--radius-control);
+      background: rgba(23, 28, 32, 0.92);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid rgba(143, 201, 173, 0.42);
+      border-radius: var(--radius-control);
+      background:
+        linear-gradient(180deg, rgba(143, 201, 173, 0.18), transparent),
+        var(--slate-rail);
+    }
+
+    .mark svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .brand span,
+    .meta-label,
+    .caption {
+      color: var(--fog-numeric);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .caption {
+      margin: 0;
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      border: var(--border-hairline);
+      border-radius: var(--radius-pill);
+      background: var(--graphite-deck);
+    }
+
+    .tab {
+      border: 0;
+      border-radius: var(--radius-pill);
+      color: var(--fog-numeric);
+      background: transparent;
+      padding: 0 var(--space-3);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+
+    .tab[aria-selected="true"] {
+      color: var(--ceramic-white);
+      background: var(--steel-action);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: var(--space-2);
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-width: 40px;
+      padding: 0 var(--space-3);
+      border: var(--border-hairline);
+      border-radius: var(--radius-control);
+      color: var(--ceramic-white);
+      background: var(--slate-rail);
+      cursor: pointer;
+      transition: transform var(--motion-fast), border-color var(--motion-fast), background var(--motion-fast);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--hairline-strong);
+    }
+
+    .btn.primary {
+      border-color: rgba(85, 122, 149, 0.9);
+      background: var(--steel-action);
+      font-weight: 650;
+    }
+
+    .btn.icon {
+      padding: 0;
+      width: 40px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint-confirm);
+      box-shadow: 0 0 0 3px rgba(143, 201, 173, 0.13);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--space-3);
+      margin-top: var(--space-3);
+    }
+
+    .panel {
+      min-width: 0;
+      border: var(--border-hairline);
+      border-radius: var(--radius-control);
+      background: rgba(23, 28, 32, 0.92);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border-bottom: var(--border-hairline);
+      background: rgba(36, 43, 49, 0.62);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .main-chart {
+      grid-column: span 8;
+    }
+
+    .side-stack {
+      grid-column: span 4;
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .chart-body {
+      position: relative;
+      min-height: 350px;
+      padding: var(--space-4);
+      background:
+        linear-gradient(to bottom, transparent 0 22%, rgba(49, 71, 90, 0.22) 22% 34%, transparent 34% 61%, rgba(49, 71, 90, 0.18) 61% 72%, transparent 72%),
+        repeating-linear-gradient(to bottom, rgba(244, 247, 244, 0.08) 0 1px, transparent 1px 56px);
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .metric {
+      min-height: 84px;
+      padding: var(--space-3);
+      border: var(--border-hairline);
+      border-radius: var(--radius-control);
+      background: rgba(17, 20, 23, 0.74);
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: var(--space-2);
+      font-family: var(--font-data);
+      font-size: 21px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .metric small {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: var(--space-2);
+      color: var(--fog-numeric);
+      font-size: 12px;
+    }
+
+    .delta-up {
+      color: var(--mint-confirm);
+    }
+
+    .delta-warn {
+      color: var(--amber-drift);
+    }
+
+    .chart {
+      width: 100%;
+      height: 205px;
+      display: block;
+      overflow: visible;
+    }
+
+    .axis-labels {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      margin-top: var(--space-2);
+      color: var(--fog-numeric);
+      font-family: var(--font-data);
+      font-size: 11px;
+    }
+
+    .axis-labels span:not(:first-child) {
+      text-align: center;
+    }
+
+    .filters {
+      padding: var(--space-4);
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      color: var(--fog-numeric);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: var(--border-hairline);
+      border-radius: var(--radius-control);
+      color: var(--ceramic-white);
+      background: var(--graphite-deck);
+      padding: 0 var(--space-3);
+    }
+
+    .two-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+    }
+
+    .alert {
+      display: grid;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      border-left: 3px solid var(--amber-drift);
+      background: rgba(208, 166, 94, 0.1);
+    }
+
+    .alert strong {
+      font-size: 13px;
+    }
+
+    .alert span {
+      color: var(--fog-numeric);
+      font-size: 13px;
+    }
+
+    .sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border-top: var(--border-hairline);
+    }
+
+    .sync-row strong {
+      font-family: var(--font-data);
+      font-size: 18px;
+    }
+
+    .table-panel {
+      grid-column: 1 / -1;
+    }
+
+    .table {
+      width: 100%;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.85fr 0.85fr 0.75fr 0.8fr;
+      min-height: 52px;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0 var(--space-4);
+      border-bottom: var(--border-hairline);
+    }
+
+    .table-row.header {
+      min-height: 42px;
+      color: var(--fog-numeric);
+      background: rgba(36, 43, 49, 0.68);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .mono {
+      font-family: var(--font-data);
+      font-size: 12px;
+    }
+
+    .number {
+      text-align: right;
+      font-family: var(--font-data);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: fit-content;
+      min-height: 28px;
+      padding: 0 10px;
+      border: 1px solid rgba(143, 201, 173, 0.34);
+      border-radius: var(--radius-pill);
+      color: var(--mint-confirm);
+      background: rgba(143, 201, 173, 0.09);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .pill.warn {
+      border-color: rgba(208, 166, 94, 0.36);
+      color: var(--amber-drift);
+      background: rgba(208, 166, 94, 0.1);
+    }
+
+    .pill.fail {
+      border-color: rgba(201, 104, 104, 0.36);
+      color: var(--red-cancel);
+      background: rgba(201, 104, 104, 0.1);
+    }
+
+    .empty-state {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      color: var(--fog-numeric);
+      background: rgba(49, 71, 90, 0.16);
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--ceramic-white);
+      font-size: 13px;
+    }
+
+    .mini-btn {
+      min-height: 34px;
+      padding: 0 var(--space-3);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 960px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs,
+      .toolbar-actions {
+        justify-content: flex-start;
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .main-chart,
+      .side-stack,
+      .table-panel {
+        grid-column: 1;
+      }
+
+      .metric-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .table-row,
+      .table-row.header {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        align-items: start;
+        padding: var(--space-3) var(--space-4);
+      }
+
+      .table-row.header {
+        display: none;
+      }
+
+      .table-row > *::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 3px;
+        color: var(--fog-numeric);
+        font-family: var(--font-ui);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .number {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        width: min(100vw - 20px, 1280px);
+        padding-top: var(--space-2);
+      }
+
+      .toolbar-actions {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+      }
+
+      .tabs {
+        border-radius: var(--radius-control);
+      }
+
+      .tab {
+        padding: 0 10px;
+      }
+
+      .metric-strip,
+      .two-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-body {
+        min-height: 410px;
+      }
+
+      .empty-state {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="toolbar" aria-label="Workspace">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 22h22M5 16h22M5 10h22" stroke="#8fc9ad" stroke-width="1.6"/>
+            <path d="M8 22c4-9 8-1 12-8 2-3 4-4 6-4" stroke="#f4f7f4" stroke-width="1.7"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Baseline Terminal</h1>
+          <span>Stream workspace / mainnet replay</span>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="View">
+        <button class="tab" aria-selected="true">Flow</button>
+        <button class="tab" aria-selected="false">Clusters</button>
+        <button class="tab" aria-selected="false">Alerts</button>
+        <button class="tab" aria-selected="false">Exports</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn icon" aria-label="Refresh">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 12a8 8 0 1 1-2.35-5.65M20 4v6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="btn primary">
+          <span class="status-dot" aria-hidden="true"></span>
+          Start replay
+        </button>
+      </div>
+    </nav>
+
+    <section class="workspace" aria-label="Analytics workspace">
+      <article class="panel main-chart">
+        <div class="panel-head">
+          <div>
+            <p class="caption">Reference band comparison</p>
+            <h2 class="panel-title">Transaction velocity against 7-day baseline</h2>
+          </div>
+          <span class="pill">Synced 12s ago</span>
+        </div>
+        <div class="chart-body">
+          <div class="metric-strip">
+            <div class="metric">
+              <span class="meta-label">Observed TPS</span>
+              <strong>4,812</strong>
+              <small><span class="delta-up">+8.4%</span> above base</small>
+            </div>
+            <div class="metric">
+              <span class="meta-label">Median fee</span>
+              <strong>0.00071</strong>
+              <small>stable window</small>
+            </div>
+            <div class="metric">
+              <span class="meta-label">Hot accounts</span>
+              <strong>183</strong>
+              <small><span class="delta-warn">24</span> thresholded</small>
+            </div>
+            <div class="metric">
+              <span class="meta-label">Drop rate</span>
+              <strong>0.19%</strong>
+              <small>inside tolerance</small>
+            </div>
+          </div>
+
+          <svg class="chart" viewBox="0 0 820 220" preserveAspectRatio="none" role="img" aria-label="Line chart showing live throughput above baseline">
+            <defs>
+              <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#557a95" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#557a95" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="52" width="820" height="38" fill="#31475a" opacity="0.35"/>
+            <rect x="0" y="132" width="820" height="28" fill="#31475a" opacity="0.24"/>
+            <path d="M0 150 C80 122 118 138 168 116 C230 88 282 95 332 78 C392 56 440 84 492 70 C560 50 606 66 660 44 C720 20 770 34 820 28" fill="none" stroke="#8fc9ad" stroke-width="4"/>
+            <path d="M0 170 C80 144 118 158 168 136 C230 108 282 115 332 98 C392 76 440 104 492 90 C560 70 606 86 660 64 C720 40 770 54 820 48 L820 220 L0 220 Z" fill="url(#fill)"/>
+            <path d="M0 128 C120 118 196 126 300 112 C430 95 526 108 642 88 C720 75 772 80 820 70" fill="none" stroke="#f4f7f4" stroke-opacity="0.34" stroke-width="2" stroke-dasharray="8 9"/>
+            <g fill="#f4f7f4" opacity="0.72">
+              <circle cx="332" cy="78" r="4"/>
+              <circle cx="660" cy="44" r="4"/>
+              <circle cx="820" cy="28" r="4"/>
+            </g>
+          </svg>
+          <div class="axis-labels" aria-hidden="true">
+            <span>14:00</span>
+            <span>14:12</span>
+            <span>14:24</span>
+            <span>14:36</span>
+            <span>14:48</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack" aria-label="Filters and status">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Filters</h2>
+            <span class="caption">6 active</span>
+          </div>
+          <div class="filters">
+            <div class="field">
+              <label for="query">Account or signature</label>
+              <input id="query" value="9xQeWvG816bUx9EP" aria-label="Account or signature">
+            </div>
+            <div class="two-fields">
+              <div class="field">
+                <label for="window">Window</label>
+                <select id="window">
+                  <option>15 minutes</option>
+                  <option>1 hour</option>
+                  <option>24 hours</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="state">State</label>
+                <select id="state">
+                  <option>All states</option>
+                  <option>Synced</option>
+                  <option>Delayed</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn primary">Apply filters</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="alert">
+            <strong>Delayed baseline</strong>
+            <span>Price oracle events are 2.8 minutes behind the selected replay window.</span>
+          </div>
+          <div class="sync-row">
+            <div>
+              <p class="caption">Ingest queue</p>
+              <strong>32,480</strong>
+            </div>
+            <span class="pill warn">Drift</span>
+          </div>
+          <div class="sync-row">
+            <div>
+              <p class="caption">Verifier health</p>
+              <strong>99.97%</strong>
+            </div>
+            <span class="pill">Live</span>
+          </div>
+        </section>
+      </aside>
+
+      <section class="panel table-panel">
+        <div class="panel-head">
+          <div>
+            <p class="caption">Latest matched transactions</p>
+            <h2 class="panel-title">Operational rows</h2>
+          </div>
+          <button class="btn mini-btn">Export CSV</button>
+        </div>
+        <div class="table" role="table" aria-label="Latest matched transactions">
+          <div class="table-row header" role="row">
+            <div>Signature</div>
+            <div>Program</div>
+            <div>Status</div>
+            <div class="number">Value</div>
+            <div class="number">Delta</div>
+            <div class="number">Age</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="mono" data-label="Signature">5nzrP7Bh546p...UPoBqK</div>
+            <div data-label="Program">Swap router</div>
+            <div data-label="Status"><span class="pill">Synced</span></div>
+            <div class="number" data-label="Value">$284,912</div>
+            <div class="number delta-up" data-label="Delta">+3.8%</div>
+            <div class="number" data-label="Age">00:12</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="mono" data-label="Signature">A2kmN14xV7sf...83nP9</div>
+            <div data-label="Program">Oracle push</div>
+            <div data-label="Status"><span class="pill warn">Delayed</span></div>
+            <div class="number" data-label="Value">$41,002</div>
+            <div class="number delta-warn" data-label="Delta">-1.2%</div>
+            <div class="number" data-label="Age">02:48</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="mono" data-label="Signature">H8sW4ePcbQ9x...7Lp02</div>
+            <div data-label="Program">Stake pool</div>
+            <div data-label="Status"><span class="pill fail">Failed</span></div>
+            <div class="number" data-label="Value">$9,884</div>
+            <div class="number" data-label="Delta">0.0%</div>
+            <div class="number" data-label="Age">05:31</div>
+          </div>
+        </div>
+        <div class="empty-state">
+          <div>
+            <strong>No high-risk transfers in the current slice</strong>
+            <span>Adjust filters or start a replay to compare a wider baseline window.</span>
+          </div>
+          <button class="btn mini-btn">Adjust filters</button>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
