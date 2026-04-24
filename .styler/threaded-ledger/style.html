@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threaded Ledger Style Preview</title>
+  <style>
+    :root {
+      --paper: #eee7d8;
+      --stock: #f8f2e7;
+      --fiber: #d8cdb8;
+      --fiber-dark: #b6a98f;
+      --umber: #5f503d;
+      --ink: #1d1a16;
+      --cyan: #00aeca;
+      --vermilion: #d84a2b;
+      --green: #4f7f55;
+      --violet: #50415f;
+      --chalk-blue: #d9eef0;
+      --font-ui: "Arial Narrow", "Roboto Condensed", Arial, "Helvetica Neue", system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --space-1: 6px;
+      --space-2: 10px;
+      --space-3: 14px;
+      --space-4: 18px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --radius-control: 3px;
+      --radius-panel: 6px;
+      --shadow-offset: 2px 2px 0 rgba(95, 80, 61, 0.18);
+      --border-fiber: 1px solid var(--fiber);
+      --focus-ring: 0 0 0 2px var(--stock), 0 0 0 5px var(--cyan);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--font-ui);
+      background:
+        linear-gradient(90deg, rgba(95, 80, 61, 0.06) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(180deg, rgba(95, 80, 61, 0.045) 1px, transparent 1px) 0 0 / 44px 44px,
+        radial-gradient(circle at 18% 12%, rgba(216, 74, 43, 0.08), transparent 24%),
+        var(--paper);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    input,
+    select,
+    .tab,
+    .row {
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    .tab:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .shell {
+      width: min(1420px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: var(--space-4);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: var(--space-4);
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto auto;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      border: var(--border-fiber);
+      border-radius: var(--radius-panel);
+      background: rgba(248, 242, 231, 0.86);
+      box-shadow: var(--shadow-offset);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      border: 1px solid var(--ink);
+      background: var(--stock);
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 7px 5px;
+      border-top: 2px solid var(--cyan);
+      border-bottom: 2px solid var(--vermilion);
+      transform: skewY(-14deg);
+    }
+
+    .brand-title {
+      min-width: 0;
+    }
+
+    .brand-title strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .brand-title span {
+      display: block;
+      margin-top: 3px;
+      color: var(--umber);
+      font-size: 12px;
+      line-height: 1.25;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      justify-content: center;
+    }
+
+    .tab,
+    .button {
+      min-height: 34px;
+      border: 1px solid var(--fiber-dark);
+      border-radius: var(--radius-control);
+      background: var(--stock);
+      color: var(--umber);
+      cursor: pointer;
+    }
+
+    .tab {
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--stock);
+      border-color: var(--ink);
+      box-shadow: 0 3px 0 var(--cyan);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-2);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .button.primary {
+      background: var(--ink);
+      color: var(--stock);
+      border-color: var(--ink);
+    }
+
+    .button.primary:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--cyan);
+    }
+
+    .button.quiet:hover {
+      background: #fff9ee;
+      border-color: var(--umber);
+    }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(270px, 320px) minmax(0, 1fr);
+      gap: var(--space-4);
+      min-height: 0;
+    }
+
+    .context,
+    .main-panel,
+    .panel {
+      border: var(--border-fiber);
+      border-radius: var(--radius-panel);
+      background: rgba(248, 242, 231, 0.92);
+      box-shadow: var(--shadow-offset);
+    }
+
+    .context {
+      padding: var(--space-3);
+      align-self: start;
+      position: sticky;
+      top: var(--space-4);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-bottom: var(--space-2);
+      border-bottom: 3px double var(--fiber-dark);
+    }
+
+    .panel-title h2,
+    .panel-title h3 {
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .panel-title h2 {
+      font-size: 24px;
+    }
+
+    .panel-title h3 {
+      font-size: 16px;
+    }
+
+    .meta {
+      color: var(--umber);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+      margin-top: var(--space-3);
+    }
+
+    .field label {
+      color: var(--umber);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      min-height: 36px;
+      border: 1px solid var(--fiber-dark);
+      border-radius: var(--radius-control);
+      background: #fffaf0;
+      color: var(--ink);
+      padding: 8px 10px;
+    }
+
+    .thread-rule {
+      height: 16px;
+      margin: var(--space-4) 0;
+      background:
+        linear-gradient(90deg, transparent 0 7px, var(--fiber-dark) 7px 9px, transparent 9px 16px) 0 50% / 16px 1px repeat-x,
+        linear-gradient(90deg, var(--fiber-dark), var(--fiber-dark)) 0 50% / 100% 1px no-repeat;
+      opacity: 0.82;
+    }
+
+    .filter-list {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      min-height: 34px;
+      padding: 7px 8px;
+      border: 1px solid transparent;
+      background: rgba(238, 231, 216, 0.68);
+    }
+
+    .filter-item strong {
+      font-size: 13px;
+    }
+
+    .filter-item.active {
+      border-color: var(--cyan);
+      background: var(--chalk-blue);
+    }
+
+    .count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--umber);
+    }
+
+    .main-panel {
+      min-width: 0;
+      padding: var(--space-4);
+    }
+
+    .main-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-3);
+      align-items: start;
+      padding-bottom: var(--space-3);
+      border-bottom: 3px double var(--fiber-dark);
+    }
+
+    .main-head h1 {
+      margin: 0;
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1;
+    }
+
+    .main-head p {
+      max-width: 680px;
+      margin: 8px 0 0;
+      color: var(--umber);
+      font-size: 14px;
+      line-height: 1.42;
+    }
+
+    .priority-shape {
+      width: 118px;
+      min-height: 76px;
+      padding: 12px 12px 10px;
+      color: var(--stock);
+      background: var(--vermilion);
+      clip-path: polygon(0 0, 88% 0, 100% 18%, 100% 100%, 12% 100%, 0 84%);
+      box-shadow: 4px 4px 0 var(--cyan);
+    }
+
+    .priority-shape span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .priority-shape strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: var(--space-2);
+      margin: var(--space-3) 0;
+    }
+
+    .metric {
+      min-height: 72px;
+      padding: var(--space-2);
+      border: 1px solid var(--fiber);
+      background: rgba(238, 231, 216, 0.64);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--umber);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 7px;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .alert {
+      display: grid;
+      grid-template-columns: 4px minmax(0, 1fr) auto;
+      gap: var(--space-2);
+      align-items: center;
+      margin-bottom: var(--space-3);
+      padding: var(--space-2);
+      border: 1px solid var(--fiber-dark);
+      background: #fff9ee;
+    }
+
+    .alert::before {
+      content: "";
+      width: 4px;
+      height: 100%;
+      min-height: 36px;
+      background: var(--vermilion);
+    }
+
+    .alert strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .alert span {
+      color: var(--umber);
+      font-size: 12px;
+    }
+
+    .records {
+      display: grid;
+      border: 1px solid var(--fiber-dark);
+      background: var(--stock);
+    }
+
+    .record-header,
+    .row {
+      display: grid;
+      grid-template-columns: minmax(180px, 1.1fr) minmax(150px, 0.9fr) 120px 120px 92px;
+      gap: var(--space-2);
+      align-items: center;
+      min-width: 0;
+    }
+
+    .record-header {
+      min-height: 38px;
+      padding: 0 var(--space-2);
+      color: var(--umber);
+      border-bottom: 1px solid var(--fiber-dark);
+      background: rgba(238, 231, 216, 0.78);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .row {
+      min-height: 54px;
+      padding: 8px var(--space-2);
+      border-bottom: 1px solid var(--fiber);
+    }
+
+    .row:last-child {
+      border-bottom: 0;
+    }
+
+    .row:hover {
+      background: var(--chalk-blue);
+    }
+
+    .record-title {
+      min-width: 0;
+    }
+
+    .record-title strong,
+    .record-title span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .record-title strong {
+      font-size: 14px;
+    }
+
+    .record-title span,
+    .cell-muted {
+      color: var(--umber);
+      font-size: 12px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+      min-height: 24px;
+      padding: 3px 8px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .pill.cyan {
+      color: #00788b;
+      background: var(--chalk-blue);
+    }
+
+    .pill.green {
+      color: var(--green);
+      background: #e6eedf;
+    }
+
+    .pill.red {
+      color: var(--vermilion);
+      background: #f8e4dc;
+    }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      margin-top: var(--space-3);
+    }
+
+    .panel {
+      padding: var(--space-3);
+    }
+
+    .note-list {
+      display: grid;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .note {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: var(--space-2);
+      align-items: start;
+      min-height: 42px;
+    }
+
+    .pin {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      border: 1px solid var(--umber);
+      background: var(--cyan);
+      transform: rotate(8deg);
+    }
+
+    .note p {
+      margin: 0;
+      color: var(--umber);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .swatch {
+      min-height: 48px;
+      border: 1px solid var(--fiber-dark);
+      display: grid;
+      align-content: end;
+      padding: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink);
+    }
+
+    .swatch.dark {
+      color: var(--stock);
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs,
+      .toolbar-actions {
+        justify-content: flex-start;
+      }
+
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+
+      .context {
+        position: static;
+      }
+
+      .status-strip,
+      .lower-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .records {
+        overflow-x: auto;
+      }
+
+      .record-header,
+      .row {
+        min-width: 760px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        padding: var(--space-2);
+      }
+
+      .main-panel {
+        padding: var(--space-3);
+      }
+
+      .main-head {
+        grid-template-columns: 1fr;
+      }
+
+      .priority-shape {
+        width: 100%;
+        min-height: 62px;
+      }
+
+      .status-strip,
+      .lower-grid,
+      .swatches {
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Threaded Ledger">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-title">
+          <strong>Threaded Ledger</strong>
+          <span>Archive review desk</span>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Review sections">
+        <button class="tab" aria-selected="true">Open ledger</button>
+        <button class="tab">Exceptions</button>
+        <button class="tab">Annotations</button>
+        <button class="tab">Exports</button>
+      </nav>
+      <div class="toolbar-actions">
+        <button class="button quiet">Save view</button>
+        <button class="button primary">Approve batch</button>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <aside class="context" aria-label="Review context">
+        <div class="panel-title">
+          <h3>Context column</h3>
+          <span class="meta">Batch A-19</span>
+        </div>
+
+        <div class="field">
+          <label for="query">Search archive</label>
+          <input class="input" id="query" value="shoreline permits">
+        </div>
+
+        <div class="field">
+          <label for="period">Period</label>
+          <select class="select" id="period">
+            <option>1928-1936 intake</option>
+            <option>1937-1944 intake</option>
+            <option>Postwar reconciliation</option>
+          </select>
+        </div>
+
+        <div class="thread-rule" aria-hidden="true"></div>
+
+        <div class="filter-list" aria-label="Filter summary">
+          <div class="filter-item active">
+            <strong>Needs review</strong>
+            <span class="count">024</span>
+          </div>
+          <div class="filter-item">
+            <strong>Verified</strong>
+            <span class="count">118</span>
+          </div>
+          <div class="filter-item">
+            <strong>Conflicting dates</strong>
+            <span class="count">009</span>
+          </div>
+          <div class="filter-item">
+            <strong>Missing source</strong>
+            <span class="count">013</span>
+          </div>
+        </div>
+
+        <div class="thread-rule" aria-hidden="true"></div>
+
+        <div class="panel-title">
+          <h3>Provenance</h3>
+          <span class="meta">2 sources</span>
+        </div>
+        <div class="note-list">
+          <div class="note">
+            <span class="pin" aria-hidden="true"></span>
+            <p>Ledger entries are cross-linked to city intake cards and dock inspection notes.</p>
+          </div>
+          <div class="note">
+            <span class="pin" aria-hidden="true"></span>
+            <p>Electric marks indicate fields changed since the last supervisor pass.</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="main-panel" aria-label="Record review workspace">
+        <div class="main-head">
+          <div>
+            <h1>Shoreline permit reconciliation</h1>
+            <p>Compact review surface for comparing archival entries, marking conflicts, and moving verified records into the release batch.</p>
+          </div>
+          <div class="priority-shape" aria-label="Priority marker">
+            <span>Exceptions</span>
+            <strong>24</strong>
+          </div>
+        </div>
+
+        <div class="status-strip" aria-label="Batch metrics">
+          <div class="metric">
+            <span>Reviewed</span>
+            <strong>151</strong>
+          </div>
+          <div class="metric">
+            <span>Verified rate</span>
+            <strong>78%</strong>
+          </div>
+          <div class="metric">
+            <span>Oldest hold</span>
+            <strong>11d</strong>
+          </div>
+          <div class="metric">
+            <span>Open notes</span>
+            <strong>37</strong>
+          </div>
+        </div>
+
+        <div class="alert" role="status">
+          <div>
+            <strong>Three records changed after supervisor signoff.</strong>
+            <span>Review highlighted fields before approving this batch.</span>
+          </div>
+          <button class="button quiet">Inspect</button>
+        </div>
+
+        <section class="records" aria-label="Records table">
+          <div class="record-header">
+            <span>Record</span>
+            <span>Source thread</span>
+            <span>Status</span>
+            <span>Last mark</span>
+            <span>Action</span>
+          </div>
+          <div class="row">
+            <div class="record-title">
+              <strong>Permit 34-B / Wharf extension</strong>
+              <span>Applicant: Kestrel Freight Cooperative</span>
+            </div>
+            <span class="cell-muted">Dock ledger + intake card</span>
+            <span><span class="pill cyan">Review</span></span>
+            <span class="mono">09:42</span>
+            <button class="button quiet">Open</button>
+          </div>
+          <div class="row">
+            <div class="record-title">
+              <strong>Permit 18-C / Fuel shed revision</strong>
+              <span>Applicant: North Pier Storage</span>
+            </div>
+            <span class="cell-muted">Inspection note</span>
+            <span><span class="pill red">Conflict</span></span>
+            <span class="mono">08:16</span>
+            <button class="button quiet">Open</button>
+          </div>
+          <div class="row">
+            <div class="record-title">
+              <strong>Permit 57-A / Signal mast</strong>
+              <span>Applicant: Harbor Office</span>
+            </div>
+            <span class="cell-muted">Ledger + map index</span>
+            <span><span class="pill green">Verified</span></span>
+            <span class="mono">Yesterday</span>
+            <button class="button quiet">Open</button>
+          </div>
+          <div class="row">
+            <div class="record-title">
+              <strong>Permit 22-F / Temporary gantry</strong>
+              <span>Applicant: Field Works Unit</span>
+            </div>
+            <span class="cell-muted">Intake card only</span>
+            <span><span class="pill cyan">Review</span></span>
+            <span class="mono">Apr 22</span>
+            <button class="button quiet">Open</button>
+          </div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel">
+            <div class="panel-title">
+              <h3>Annotation behavior</h3>
+              <span class="meta">focus offset</span>
+            </div>
+            <div class="note-list">
+              <div class="note">
+                <span class="pin" aria-hidden="true"></span>
+                <p>Active controls use visible cyan rings outside the component, so dense rows do not shift when focused.</p>
+              </div>
+              <div class="note">
+                <span class="pin" aria-hidden="true"></span>
+                <p>Secondary actions remain paper-toned until hover or keyboard focus creates a clear annotation mark.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h3>Core swatches</h3>
+              <span class="meta">tokens</span>
+            </div>
+            <div class="swatches" aria-label="Color swatches">
+              <div class="swatch" style="background:#eee7d8">paper</div>
+              <div class="swatch" style="background:#f8f2e7">stock</div>
+              <div class="swatch dark" style="background:#1d1a16">ink</div>
+              <div class="swatch" style="background:#00aeca">cyan</div>
+              <div class="swatch dark" style="background:#d84a2b">vermilion</div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
