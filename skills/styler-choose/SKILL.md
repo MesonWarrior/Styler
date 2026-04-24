@@ -50,7 +50,7 @@ Each sample must also include:
 - A visible number from 01 to 20.
 - A short memorable style name.
 
-Use `.styler/templates/styler-choose.html` as a template. Use the sample format provided there.
+Use `./templates/styler-choose.html` as a template. Use the sample format provided there.
 
 ## Guardrails
 

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Styler"
-  short_description: "Generate randomized website visual styles and preview artifacts."
-  default_prompt: "Generate a visual style from my preferences, then write .styler/style-name/style.md and style.html with a visual preview."
